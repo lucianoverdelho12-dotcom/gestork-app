@@ -286,6 +286,23 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 .nv-itens button.on div{opacity:0!important;transform:translateY(8px)}
 @media (min-width:900px){.menu{height:auto}.nv-svg,.nv-bola{display:none}.nv-itens{position:static;flex-direction:column;height:auto;gap:4px;background:var(--nav,#1c1917);border-radius:22px;padding:10px;margin:12px}.nv-itens button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:14px;border-radius:14px}.nv-itens button.on{background:var(--acao)}.nv-itens button.on div{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.nv-path,.nv-bola{transition:none;animation:none}.nv-bola.pula .nv-ico{animation:none}}
+/* ===== login ===== */
+#login{position:absolute;inset:0;z-index:20;background:var(--fundo);display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+#login::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acao) 28%,transparent),transparent 65%);top:-160px;right:-160px;pointer-events:none}
+.lg-box{position:relative;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px;animation:entra .6s cubic-bezier(.2,.8,.2,1) both}
+.lg-logo{width:72px;height:72px;margin:0 auto;animation:entra .6s .05s both}.lg-logo svg{width:72px!important;height:72px!important;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#login h1{margin:4px 0 0;text-align:center;font:900 30px Nunito,sans-serif;letter-spacing:-.03em}
+.lg-sub{margin:-6px 0 8px;text-align:center;color:var(--murmurio-tinta);font-weight:600;font-size:14px}
+.lg-google{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--superficie);color:var(--tinta);border:1px solid var(--linha);border-radius:16px;padding:14px;font:800 15px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.lg-ou{display:flex;align-items:center;gap:10px;color:var(--murmurio-tinta);font-size:12.5px;font-weight:700}.lg-ou::before,.lg-ou::after{content:"";flex:1;height:1px;background:var(--linha)}
+.lg-c{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;color:var(--murmurio-tinta);letter-spacing:.02em}
+.lg-c input{padding:14px;font-size:15px;border-radius:14px}
+.lg-pw{position:relative;display:block}.lg-pw input{width:100%;padding-right:48px;box-sizing:border-box}.lg-pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:17px;cursor:pointer;opacity:.6}
+.lg-btn{background:var(--acao);color:#fff;border:0;border-radius:16px;padding:15px;font:900 16px Nunito,sans-serif;cursor:pointer;box-shadow:0 10px 24px color-mix(in srgb,var(--acao) 40%,transparent);margin-top:4px}
+.lg-btn:disabled{opacity:.6}
+.lg-link{border:0;background:none;color:var(--acao);font:800 13.5px Nunito,sans-serif;cursor:pointer;padding:4px}
+.lg-troca{text-align:center;color:var(--murmurio-tinta);font-weight:600;font-size:14px;margin:4px 0 0}
+.lg-msg{font-size:13px;font-weight:700;min-height:0;text-align:center}.lg-msg.erro{color:var(--critico)}.lg-msg.ok{color:var(--sucesso)}
 </style>
 </head>
 <body>
@@ -300,6 +317,7 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
   <nav class="menu" id="menu"></nav>
   <div class="fundo-folha" id="fundoFolha" onclick="if(event.target===this)fechar()"><div class="folha" id="folha"></div></div>
   <div class="toast" id="toast"></div>
+  <div id="login" style="display:none"></div>
 </div>
 <div id="printArea"></div>
 
@@ -494,13 +512,46 @@ const textoDe=h=>(h||"").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").trim();
 const COLECOES=()=>({notas:NOTAS,nfcfg:NFCFG,os:OS,orc:ORC,estoque:EST,lanc:LANC,contas:CONTAS,metas:METAS,limites:LIMITES,fiados:FIADOS,mecs:typeof MECS!="undefined"?MECS:[],marca:MARCA,cont:{numOS,numORC}});
 function aplicar(k,v){if(k=="notas"){NOTAS.splice(0,NOTAS.length,...v);return}if(k=="nfcfg"){NFCFG=v;return}const arr={os:OS,orc:ORC,estoque:EST,lanc:LANC,fiados:FIADOS};if(arr[k])arr[k].splice(0,arr[k].length,...v);else if(k=="contas")CONTAS=v;else if(k=="metas")METAS=v;else if(k=="limites")LIMITES=v;else if(k=="mecs")MECS=v;else if(k=="marca")MARCA=v;else if(k=="cont"){numOS=v.numOS;numORC=v.numORC}}
 let _assin={};
-function guardarLocal(){const C=COLECOES(),mud=[];for(const k in C){const j=JSON.stringify(C[k]);if(_assin[k]!==j){_assin[k]=j;mud.push(k);try{localStorage.setItem("gk2_"+k,j)}catch(e){}}}return mud}
-function carregarLocal(){const C=COLECOES();for(const k in C){try{const v=JSON.parse(localStorage.getItem("gk2_"+k)||"null");if(v!=null)aplicar(k,v)}catch(e){}}}
-const H=()=>({apikey:SUPA.key,Authorization:"Bearer "+SUPA.key,"Content-Type":"application/json"});
-async function nuvem(){const mud=guardarLocal();if(!temNuvem()||!mud.length)return true;const C=COLECOES();
- const r=await fetch(SUPA.url+"/rest/v1/gestork_dados",{method:"POST",headers:{...H(),Prefer:"resolution=merge-duplicates"},body:JSON.stringify(mud.map(k=>({chave:k,dados:C[k],atualizado_em:new Date().toISOString()})))});return r.ok}
-async function baixarNuvem(){if(!temNuvem())return;try{const r=await fetch(SUPA.url+"/rest/v1/gestork_dados?select=chave,dados",{headers:H()});if(!r.ok)throw 0;const rows=await r.json();
- rows.forEach(x=>aplicar(x.chave,x.dados));guardarLocal();render();toast("Dados carregados da nuvem")}catch(e){toast("Não consegui falar com o Supabase")}}
+function guardarLocal(){const C=COLECOES(),mud=[];for(const k in C){const j=JSON.stringify(C[k]);if(_assin[k]!==j){_assin[k]=j;mud.push(k);try{localStorage.setItem(PFX()+k,j)}catch(e){}}}return mud}
+function carregarLocal(){const C=COLECOES();for(const k in C){try{const v=JSON.parse(localStorage.getItem(PFX()+k)||"null");if(v!=null)aplicar(k,v)}catch(e){}}}
+/* ---------- LOGIN (Supabase Auth) ---------- */
+let SESS=null;try{SESS=JSON.parse(localStorage.getItem("gk_sess")||"null")}catch(e){}
+const PFX=()=>"gk3_"+(SESS?.user?.id||"anon")+"_";
+const H=()=>({apikey:SUPA.key,Authorization:"Bearer "+(SESS?.access_token||SUPA.key),"Content-Type":"application/json"});
+function guardarSess(d){SESS={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)-60)*1000,user:d.user||SESS?.user};try{localStorage.setItem("gk_sess",JSON.stringify(SESS))}catch(e){}EMAIL=SESS.user?.email||"";const nm=SESS.user?.user_metadata?.full_name||SESS.user?.user_metadata?.name;if(nm&&!NOME){NOME=nm;try{localStorage.setItem("gestork_nome",NOME)}catch(e){}}}
+const VOLTA=encodeURIComponent((location.origin.startsWith("http")?location.origin:"https://gestork.netlify.app")+"/");
+async function authReq(path,body){const r=await fetch(SUPA.url+"/auth/v1/"+path+(/^(signup|recover)/.test(path)?"?redirect_to="+VOLTA:""),{method:"POST",headers:{apikey:SUPA.key,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||"Erro");return j}
+async function tokenValido(){if(!SESS)return false;if(Date.now()<SESS.expires_at)return true;try{guardarSess(await authReq("token?grant_type=refresh_token",{refresh_token:SESS.refresh_token}));return true}catch(e){return false}}
+function lerRetornoGoogle(){const h=new URLSearchParams(location.hash.slice(1));if(h.get("access_token")){const d={access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:+h.get("expires_in")};history.replaceState(null,"",location.pathname);return fetch(SUPA.url+"/auth/v1/user",{headers:{apikey:SUPA.key,Authorization:"Bearer "+d.access_token}}).then(r=>r.json()).then(u=>{d.user=u;guardarSess(d);return true})}if(h.get("error_description")){history.replaceState(null,"",location.pathname);toast(decodeURIComponent(h.get("error_description")))}return Promise.resolve(false)}
+const MSG_ERRO={"Invalid login credentials":"E-mail ou senha incorretos","Email not confirmed":"Confirme seu e-mail antes de entrar (veja sua caixa de entrada)","User already registered":"Este e-mail já tem conta. Toque em Entrar","Password should be at least 6 characters.":"A senha precisa ter pelo menos 6 caracteres"};
+let modoLogin="entrar";
+function telaLogin(){const L=document.getElementById("login");L.style.display="flex";const cad=modoLogin=="criar";L.innerHTML=`<div class="lg-box">
+ <div class="lg-logo">${document.querySelector(".marca svg")?.outerHTML||""}</div>
+ <h1>gestork</h1><p class="lg-sub">${cad?"Crie sua conta grátis e organize sua oficina":"Entre para acessar sua oficina"}</p>
+ <button class="lg-google" onclick="entrarGoogle()"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar com Google</button>
+ <div class="lg-ou"><span>ou com e-mail</span></div>
+ ${cad?'<label class="lg-c">Seu nome<input id="lgN" autocomplete="name" placeholder="Como quer ser chamado"></label>':""}
+ <label class="lg-c">E-mail<input id="lgE" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com"></label>
+ <label class="lg-c">Senha<span class="lg-pw"><input id="lgS" type="password" autocomplete="${cad?"new-password":"current-password"}" placeholder="${cad?"Mínimo 6 caracteres":"Sua senha"}" onkeydown="if(event.key==='Enter')enviarLogin()"><button type="button" aria-label="Mostrar senha" onclick="lgS.type=lgS.type=='password'?'text':'password'">👁</button></span></label>
+ ${cad?"":'<button class="lg-link" style="align-self:flex-end" onclick="esqueciSenha()">Esqueci minha senha</button>'}
+ <div id="lgMsg" class="lg-msg"></div>
+ <button id="lgBtn" class="lg-btn" onclick="enviarLogin()">${cad?"Criar conta":"Entrar"}</button>
+ <p class="lg-troca">${cad?"Já tem conta?":"Ainda não tem conta?"} <button class="lg-link" onclick="modoLogin='${cad?"entrar":"criar"}';telaLogin()">${cad?"Entrar":"Criar conta grátis"}</button></p>
+</div>`}
+function msgLogin(t,ok){const m=document.getElementById("lgMsg");if(m){m.textContent=t;m.className="lg-msg "+(ok?"ok":"erro")}}
+async function enviarLogin(){const e=lgE.value.trim(),p=lgS.value,b=document.getElementById("lgBtn");if(!e||!p)return msgLogin("Preencha e-mail e senha");b.disabled=true;b.textContent="Aguarde…";
+ try{if(modoLogin=="criar"){const n=document.getElementById("lgN")?.value.trim()||"";const d=await authReq("signup",{email:e,password:p,data:{full_name:n}});if(n){NOME=n;try{localStorage.setItem("gestork_nome",n)}catch(_){}}
+   if(d.access_token){guardarSess(d);return entrouOk()}modoLogin="entrar";telaLogin();msgLogin("Conta criada! Enviamos um link para "+e+". Confirme e depois entre.",true)}
+  else{guardarSess(await authReq("token?grant_type=password",{email:e,password:p}));entrouOk()}}
+ catch(x){msgLogin(MSG_ERRO[x.message]||x.message)}finally{if(document.getElementById("lgBtn")){b.disabled=false;b.textContent=modoLogin=="criar"?"Criar conta":"Entrar"}}}
+async function esqueciSenha(){const e=lgE.value.trim();if(!e)return msgLogin("Digite seu e-mail acima primeiro");try{await authReq("recover",{email:e});msgLogin("Enviamos um link para criar nova senha em "+e,true)}catch(x){msgLogin(x.message)}}
+function entrarGoogle(){location.href=SUPA.url+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
+function entrouOk(){document.getElementById("login").style.display="none";OS.length=ORC.length=EST.length=LANC.length=FIADOS.length=NOTAS.length=0;CONTAS=[];METAS=[];LIMITES={};_assin={};carregarLocal();guardarLocal();tema();render();baixarNuvem();toast("Bem-vindo"+(NOME?", "+NOME.split(" ")[0]:"")+"!")}
+function sair(){confirmar("Sair da conta?","Seus dados continuam salvos na nuvem. Para ver de novo, é só entrar.","Sair",()=>{fetch(SUPA.url+"/auth/v1/logout",{method:"POST",headers:H()}).catch(()=>{});SESS=null;try{localStorage.removeItem("gk_sess")}catch(e){}modoLogin="entrar";telaLogin()})}
+async function nuvem(){const mud=guardarLocal();if(!temNuvem()||!SESS||!mud.length)return true;if(!await tokenValido())return false;const C=COLECOES();
+ const r=await fetch(SUPA.url+"/rest/v1/gestork_v2?on_conflict=user_id,chave",{method:"POST",headers:{...H(),Prefer:"resolution=merge-duplicates"},body:JSON.stringify(mud.map(k=>({user_id:SESS.user.id,chave:k,dados:C[k],atualizado_em:new Date().toISOString()})))});return r.ok}
+async function baixarNuvem(){if(!temNuvem()||!SESS)return;try{if(!await tokenValido())throw 0;const r=await fetch(SUPA.url+"/rest/v1/gestork_v2?select=chave,dados",{headers:H()});if(!r.ok)throw 0;const rows=await r.json();
+ rows.forEach(x=>aplicar(x.chave,x.dados));guardarLocal();render()}catch(e){toast("Não consegui falar com o Supabase")}}
 function apagarNuvem(){}
 let _tSync=null;function sincronizar(){clearTimeout(_tSync);_tSync=setTimeout(()=>nuvem().catch(()=>{}),800)}
 function configNuvem(){abrir(cab("Conectar ao Supabase")+`<div class="sub">Cole os dados do seu projeto (Project Settings → API).</div>
@@ -940,14 +991,14 @@ function abrirConta(){const N=est.notif,ch=(k,t,d)=>`<div class="linha" onclick=
  </div>
  <h3>Conta</h3>
  <div class="card" style="padding:2px 12px">
-  <div class="linha"><span>✉️ E-mail</span><span>${EMAIL?esc(EMAIL):"vem com o login"}</span></div>
+  <div class="linha"><span>✉️ E-mail</span><span>${esc(EMAIL||"—")}</span></div>
   
   
   <div class="linha"><span>🏢 Empresa e CNPJ</span><span>›</span></div>
   <div class="linha"><span>💳 Assinatura</span><span>Pro ›</span></div>
  </div>
  <div class="acoes">${FOTO?`<button class="btn sec" onclick="FOTO='';localStorage.removeItem('gestork_foto');desenharAvatar();abrirConta()">Usar bonequinho</button>`:""}<button class="btn sec" onclick="arqAv.click()">Trocar foto</button></div>
- <h3>Nuvem</h3><div class="card" style="padding:2px 12px"><div class="linha" onclick="configNuvem()"><span>☁️ Supabase</span><span>${temNuvem()?"Conectado ✓":"Conectar ›"}</span></div></div>
+ <button class="btn sec" style="color:var(--critico)" onclick="sair()">Sair da conta</button>
  <h3>Aparência</h3>
  <div class="card" style="padding:2px 12px"><div class="linha" onclick="est.escuro=!est.escuro;tema();abrirConta()"><span>🌙 Tema escuro</span><span class="chave ${est.escuro?"on":""}"></span></div></div>
  <div class="paletas">${Object.entries(PALETAS).map(([k,p])=>`<button class="pal ${est.pal==k?"on":""}" onclick="est.pal='${k}';tema();abrirConta()"><div class="bol">${p.bol.map(c=>`<i style="background:${c}"></i>`).join("")}</div><b>${p.nome}</b><small>${p.desc}</small></button>`).join("")}</div>
@@ -1045,7 +1096,7 @@ function render(){
  {const b=document.getElementById("badge"),n=faltando();b.textContent=n;b.style.display=est.notif.geral&&n?"":"none"}
  const l=document.getElementById("lista6");if(l){l.onscroll=barrinha;requestAnimationFrame(barrinha)}
  sincronizar();desenharAvatar()}
-carregarLocal();guardarLocal();tema();render();baixarNuvem();
+tema();lerRetornoGoogle().then(async()=>{if(SESS&&await tokenValido()){EMAIL=SESS.user?.email||"";carregarLocal();guardarLocal();render();baixarNuvem()}else{SESS=null;render();telaLogin()}});
 </script>
 </body>
 </html>
