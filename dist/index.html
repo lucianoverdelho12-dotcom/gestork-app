@@ -350,6 +350,11 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
  .topo{grid-row:1!important;grid-column:2!important;background:var(--nav,#1c1917)!important;padding:12px 40px 12px 16px!important;position:sticky!important;top:0;z-index:20;align-items:center}
  main{grid-column:1/3!important;grid-row:2!important;margin:0 auto;padding:28px 40px 48px!important}
 }
+
+.os-lixo{border:0;background:transparent;cursor:pointer;font-size:16px;padding:4px 6px;border-radius:10px;opacity:.55;flex:none;line-height:1}
+.os-lixo:hover{opacity:1;background:color-mix(in srgb,var(--critico) 14%,transparent)}
+.editor .barra{position:sticky;top:46px;z-index:15;background:var(--superficie,var(--card,#fff));border-radius:16px 16px 0 0}
+@media (min-width:900px){.editor .barra{top:0}}
 </style>
 </head>
 <body>
@@ -482,7 +487,7 @@ function resumoFin(){const W=est.cart||"emp",L=LANC.filter(l=>(l.w||"emp")==W);
   ${cats.length?"":`<div class="sub">Nenhuma saída ainda</div>`}${cats.map(([c,v])=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${c}</span><span class="mono">${R(v)}</span></div><div class="cat-barra"><i style="width:${Math.round(v/sai*100)}%"></i></div></div>`).join("")}
  </div>
  <h3>Lançamentos</h3>
- ${L.length?"":`<div class="sub">Nada lançado ainda. Toque no microfone e fale.</div>`}${L.map(l=>`<div class="item"><div class="ic">${l.t=="e"?"↓":"↑"}</div><div><div class="it-nome">${esc(l.d)}</div><div class="it-meta">${l.c} · ${l.data}</div></div><div class="dir mono ${l.t=="e"?"ok":"ruim"}" style="font-weight:600">${l.t=="e"?"+":"−"} ${R(l.v)}</div></div>`).join("")}`}
+ ${L.length?"":`<div class="sub">Nada lançado ainda. Toque no microfone e fale.</div>`}${L.map(l=>`<div class="item"><div class="ic">${l.t=="e"?"↓":"↑"}</div><div><div class="it-nome">${esc(l.d)}</div><div class="it-meta">${l.c} · ${l.data}</div></div><div class="dir mono ${l.t=="e"?"ok":"ruim"}" style="font-weight:600">${l.t=="e"?"+":"−"} ${R(l.v)}</div><button class="os-lixo" title="Apagar lançamento" aria-label="Apagar lançamento" onclick="lixoLanc(${LANC.indexOf(l)})">🗑</button></div>`).join("")}`}
 /* ---------- FINANÇAS: contas, metas, limites ---------- */
 const mesAtual=()=>new Date().toISOString().slice(0,7);
 let CONTAS=[];
@@ -603,7 +608,7 @@ async function importarNuve(){const msg=t=>{const m=document.getElementById("nvM
   const HN={apikey:NUVE.key,Authorization:"Bearer "+aj.access_token};const D={};
   for(const tb of ["service_orders","inventory_items","orcamentos","orcamento_catalogo","financial_transactions","fiados"]){msg("Baixando "+tb.replace("_"," ")+"…");let all=[],o=0;for(;;){const r=await fetch(NUVE.url+"/rest/v1/"+tb+"?select=*&order=created_at&offset="+o+"&limit=1000",{headers:HN});if(!r.ok)throw new Error("Falha ao ler "+tb);const j=await r.json();all=all.concat(j);if(j.length<1000)break;o+=1000}D[tb]=all}
   let uid=Date.now();const nid=()=>uid++;const dt=x=>new Date(x).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:"America/Sao_Paulo"}).replace(",","");const br=x=>x?x.split("-").reverse().join("/"):"";
-  const os=[...D.service_orders].sort((x,y)=>y.updated_at.localeCompare(x.updated_at)).map(o=>({id:nid(),titulo:(o.title||"").trim(),placa:o.plate||"",num:o.os_number||"",cli:"",tel:"",data:dt(o.created_at),html:o.content||""}));
+  const os=[...D.service_orders].sort((x,y)=>y.updated_at.localeCompare(x.updated_at)).map(o=>({id:nid(),upd:Date.parse(o.updated_at)||0,titulo:(o.title||"").trim(),placa:o.plate||"",num:o.os_number||"",cli:"",tel:"",data:dt(o.created_at),html:o.content||""}));
   const est=[];let i=0;for(const it of D.inventory_items){i++;if(i%10==0)msg("Ajustando fotos do estoque "+i+"/"+D.inventory_items.length+"…");est.push({id:nid(),nome:it.name||"",cod:it.code||"",bar:"",cat:it.category||"Peças",loc:it.location||"",q:+it.quantity||0,min:+it.min_quantity||0,custo:+it.cost_price||0,p:+it.sell_price||0,un:it.unit||"un",forn:"",obs:"",foto:await fotoMenor(it.image_url),hash:"",mov:[]})}
   D.orcamento_catalogo.forEach(c=>{if(!est.some(x=>x.nome.toLowerCase()==(c.descricao||"").toLowerCase()))est.push({id:nid(),nome:c.descricao,cod:"",bar:"",cat:"Serviço",loc:"",q:0,min:0,custo:0,p:+c.valor_unitario||0,un:c.unidade||"un",forn:"",obs:"Do catálogo de orçamento",foto:"",hash:"",mov:[]})});
   const lanc=[...D.financial_transactions].sort((x,y)=>(y.date||"").localeCompare(x.date||"")).map(t=>({d:t.description||t.category,v:+t.amount,t:t.type=="receita"?"e":"s",c:t.category||"Outros",w:"emp",data:br(t.date),obs:t.notes||""}));
@@ -697,8 +702,13 @@ function auto(agora,obj){
 document.addEventListener("input",e=>{if(e.target.closest("#tela")&&(est.osEd||est.orcEd)&&e.target.id!=="osTexto")auto()});
 document.addEventListener("change",e=>{if(e.target.closest("#tela")&&(est.osEd||est.orcEd))auto()});
 const ST_OS={and:["Em andamento","and"],esp:["Aguardando peça",""],fim:["Concluída","fim"]};
+function lixoOS(id){const o=OS.find(x=>x.id==id);if(!o)return;confirmar("Excluir OS?",`A ${o.num||"OS"} (${o.titulo||"sem título"}) será apagada e não dá para desfazer.`,"Excluir",()=>{const i=OS.findIndex(x=>x.id==id);if(i>=0)OS.splice(i,1);salvar();if(document.getElementById("listaServ"))listaOS();else render();toast("OS excluída")})}
+function tamanhoFonte(v){try{localStorage.setItem("gestork_fonte",v)}catch(e){}aplicarFonte()}
+function aplicarFonte(){let v=1;try{v=+localStorage.getItem("gestork_fonte")||0}catch(e){}if(!v)v=innerWidth>=900?1.12:1;document.documentElement.style.zoom=v}
+aplicarFonte();
+function lixoLanc(i){const l=LANC[i];if(!l)return;confirmar("Apagar lançamento?",`${l.d} · ${l.t=="e"?"+":"−"} ${R(l.v)} (${l.data}). Não dá para desfazer.`,"Apagar",()=>{LANC.splice(i,1);salvar();render();toast("Lançamento apagado")})}
 function itemOS(o){return `<div class="os-card" style="--i:0" data-busca="${esc((o.titulo+o.placa+o.num+o.cli).toLowerCase())}" onclick="abrirOS(${o.id})">
- <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="os-tit">${esc(o.titulo)}</div></div>
+ <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="os-tit">${esc(o.titulo)}</div><button class="os-lixo" title="Excluir OS" aria-label="Excluir OS" onclick="event.stopPropagation();lixoOS(${o.id})">🗑</button></div>
  <div class="os-linha">🚐 <b>Placa:</b> ${esc(o.placa||"—")}</div>
  <div class="os-linha"># <b>Número:</b> ${esc(o.num||"—")}</div>
  <div class="os-data">📅 ${esc(o.data)}</div></div>`}
@@ -746,7 +756,7 @@ function checklist(){const t=document.getElementById("osTexto");t.focus();docume
 function marcarCheck(e){const li=e.target.closest("ul.check>li");if(!li)return;const r=li.getBoundingClientRect();if(e.clientX-r.left<26){li.dataset.ok=li.dataset.ok=="1"?"":"1"}}
 const dd=()=>new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"});
 function inserirFim(html){const t=document.getElementById("osTexto");t.insertAdjacentHTML("beforeend",html);t.focus();const r=document.createRange();r.selectNodeContents(t.lastElementChild||t);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);guardarTexto()}
-function recentes(){return [...OS].sort((a,b)=>(b.upd||b.id)-(a.upd||a.id))}
+function recentes(){return [...OS].sort((a,b)=>(b.upd||0)-(a.upd||0)||(a.upd||b.upd?0:a.id-b.id))}
 function htmlListaOS(){const q=(est.qOS||"").toLowerCase().trim();const l=q?recentes().filter(o=>(o.titulo+o.placa+o.num+o.cli+textoDe(o.html)).toLowerCase().includes(q)):recentes().slice(0,10);
  setTimeout(()=>{const c=document.getElementById("contaLista");if(c)c.textContent=q?l.length+" encontrada(s)":"últimas "+l.length+" de "+OS.length},0);
  return l.map(itemOS).join("")||'<div class="sub">Nenhuma OS encontrada</div>'}
@@ -1107,6 +1117,7 @@ function trocarFoto(inp){const f=inp.files[0];inp.value="";if(!f)return;encolher
 function abrirConta(){const N=est.notif,ch=(k,t,d)=>`<div class="linha" onclick="est.notif.${k}=!est.notif.${k};salvar();abrirConta();render()"><span>${t}${d?`<div class="sub">${d}</div>`:""}</span><span class="chave ${N[k]?"on":""}"></span></div>`;
  abrir(cab("Minha conta")+`
  <div style="display:flex;gap:12px;align-items:center"><input type="file" id="arqAv" accept="image/*" hidden onchange="trocarFoto(this)"><div style="position:relative"><div class="eu" style="width:58px;height:58px;padding:0;overflow:hidden" onclick="arqAv.click()">${avatarHTML()}</div><span class="av-edit" onclick="arqAv.click()">📷</span></div><div><div style="flex:1"><input value="${esc(NOME)}" placeholder="Seu nome" style="font-weight:600;font-size:15px;padding:8px 10px" onchange="NOME=this.value.trim();try{localStorage.setItem('gestork_nome',NOME)}catch(e){};render()"><div class="sub" style="margin-top:4px">${esc(MARCA.nome)}</div></div></div></div>
+ <h3>Tamanho da letra</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${[["P",.9],["Normal",0],["G",1.15],["GG",1.3]].map(([n,v])=>{let at=0;try{at=+localStorage.getItem("gestork_fonte")||0}catch(e){}return `<button class="btn ${at==v?"":"sec"}" onclick="tamanhoFonte(${v});abrirConta()">${n}</button>`}).join("")}</div>
  <button class="btn sec" style="margin-top:12px;width:100%" onclick="telaImportarNuve()">⇩ Importar dados do NuveControl</button>
  <button class="btn sec" style="color:var(--critico);margin-top:12px;width:100%" onclick="sair()">Sair da conta</button>
  ${N.geral&&faltando()?`<h3>Avisos</h3>
