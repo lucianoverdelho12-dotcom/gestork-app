@@ -451,7 +451,7 @@ orc:()=>{
  const f=est.fORC||"Todos",lst=ORC.filter(o=>f=="Todos"||o.st==f);
  const fechado=ORC.filter(o=>o.st=="Aprovado"||o.st=="Concluído").reduce((a,o)=>a+totORC(o).total,0);
  return `<div><h2>Orçamentos</h2><div class="sub">Propostas em PDF com a sua marca, prontas para mandar ao cliente.</div></div>
- <div class="acoes"><button class="btn" onclick="novoORC()">+ Novo orçamento</button><button class="btn sec" onclick="formMarca()">🎨 Minha marca</button></div>
+ <div class="acoes"><button class="btn" onclick="novoORC()">+ Novo orçamento</button><button class="btn sec" onclick="vozORC()">🎙 Falar o orçamento</button><button class="btn sec" onclick="formMarca()">🎨 Minha marca</button></div>
  <div class="grade">
   <div class="card"><div class="rot">Orçamentos</div><div class="num">${ORC.length}</div></div>
   <div class="card"><div class="rot">Aguardando resposta</div><div class="num">${ORC.filter(o=>o.st=="Enviado").length}</div></div>
@@ -627,12 +627,12 @@ function vozOS(){abrir(cab("Falar a OS")+`<div class="sub">Fale do jeito que voc
  <div id="stOS" class="sub" style="text-align:center;font-weight:800"></div>
  <div class="campo"><label>O QUE VOCÊ FALOU (dá para corrigir)</label><textarea id="txtOS" rows="4" placeholder="Ou escreva aqui…"></textarea></div>
  <button class="btn sec" style="width:100%" onclick="montarOS()">Montar OS</button>`)}
-function ouvirOS(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById("stOS"),b=document.getElementById("micOS");
+function ouvirOS(fim){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById("stOS"),b=document.getElementById("micOS");
  if(recOS){recOS.stop();return}
  if(!SR){st.textContent="Este navegador não liberou o microfone. Escreva no campo abaixo.";return}
  const base=txtOS.value?txtOS.value.trim()+" ":"";recOS=new SR();recOS.lang="pt-BR";recOS.interimResults=true;recOS.continuous=true;
  recOS.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript+" ";txtOS.value=(base+t).replace(/\s+/g," ").trim()};
- recOS.onend=()=>{recOS=null;b.textContent="🎙 Toque e fale";st.textContent=txtOS.value?"Confira o texto e toque em Montar OS":"";if(txtOS.value)montarOS()};
+ recOS.onend=()=>{recOS=null;b.textContent="🎙 Toque e fale";st.textContent=txtOS.value?"Confira o texto e toque em Montar OS":"";if(txtOS.value)(typeof fim=="function"?fim:montarOS)()};
  recOS.onerror=ev=>{st.textContent=ev.error=="not-allowed"?"Permita o uso do microfone":"Não entendi, tente de novo"};
  recOS.start();b.textContent="⏹ Parar";st.textContent="Ouvindo… fale tudo e toque em Parar"}
 const NUMS={um:1,uma:1,dois:2,duas:2,"três":3,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,cem:100,cento:100,duzentos:200,trezentos:300,quatrocentos:400,quinhentos:500,seiscentos:600,setecentos:700,oitocentos:800,novecentos:900,mil:1000};
@@ -650,6 +650,7 @@ function analisarOS(txt){const t=" "+txt.replace(/\s+/g," ")+" ",low=t.toLowerCa
  const pc=t.match(/pe[cç]as?\D{0,12}(\d[\d.,\s]*)\s*(?:reais|r\$)/i);if(pc)r.pecas=lerValor(pc[1]);
  const mm=(typeof MECS!="undefined"?MECS:[]).find(m=>new RegExp("\\b"+m.split(" ")[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(t));const mt=t.match(/mec[aâ]nico\s+([A-ZÁ-Úa-zá-ú]+)/i);r.mec=mm||(mt?mt[1].replace(/\b\w/g,c=>c.toUpperCase()):"");
  const sv=t.match(/(?:servi[cç]o|fazer|fez|fizemos|trocar|troca|trocou|precisa)\s*(?:de|foi|:)?\s*(.+?)(?=,?\s*(?:m[aã]o\s*de\s*obra|valor|mec[aâ]nico|cliente|telefone|placa|$))/i);r.servico=(sv?sv[0]:txt).trim();
+ if(r.cli&&r.titulo){const w=r.titulo.split(" ")[0];r.cli=r.cli.replace(new RegExp("\\s+"+w+"\\b.*$","i"),"")}
  r.cli=r.cli?cap1(r.cli):"";{let rest=txt;[new RegExp("cliente\\s+"+(r.cli||"\\S+").replace(/ /g,"\\s+")+",?","i"),/(tel(efone)?|celular|zap)\D{0,4}[\d\s().-]{8,},?/i,/placa\s*[a-z]{3}[\s-]*\d[\s-]*[a-z0-9][\s-]*\d[\s-]*\d,?/i,/(m[aã]o\s*de\s*obra|valor|pe[cç]as?)\D{0,12}[\d.,]+\s*(reais)?,?/gi,/mec[aâ]nico\s+\S+,?/i].forEach(x=>rest=rest.replace(x,""));if(r.titulo)rest=rest.replace(new RegExp(r.titulo,"i"),"");if(r.cli)rest=rest.replace(new RegExp("\\b(d[oa]\\s+)?"+r.cli.replace(/ /g,"\\s+"),"i"),"");if(r.mec)rest=rest.replace(new RegExp("\\b(o|a)?\\s*"+r.mec+"(\\s+que\\s+fez)?","i"),"");rest=rest.replace(/\s+/g," ").replace(/^[\s,.]+|[\s,.]+$/g,"").replace(/\s*,\s*,/g,",");if(rest.length>=r.servico.length||!sv)r.servico=rest}
  return r}
 function montarOS(){const txt=(document.getElementById("txtOS")?.value||"").trim();if(!txt){toast("Fale ou escreva a OS primeiro");return}const r=analisarOS(txt);est.vozOS=r;est.vozTxt=txt;
@@ -668,6 +669,28 @@ function confirmarVozOS(){const g=id=>document.getElementById(id).value.trim(),n
  const html=`<p><strong>DATA: ${hoje}</strong></p>${mec?`<p><strong>MECÂNICO: ${esc(mec)}</strong></p>`:""}<p><strong>SERVIÇO: ${esc(g("vS").toUpperCase())}</strong></p><ul>${linhas.map(l=>`<li><p>${esc(l.toUpperCase())}</p></li>`).join("")}</ul>${mao||pc?`<p><strong>MÃO DE OBRA: ${R(mao)}</strong>${pc?`<br><strong>PEÇAS: ${R(pc)}</strong><br><strong>TOTAL: ${R(mao+pc)}</strong>`:""}</p>`:""}`;
  const o={id:Date.now(),titulo:g("vT").toUpperCase(),placa:g("vP").toUpperCase().replace(/\s/g,""),num:g("vN")||"OS "+numOS,cli:g("vC"),tel:g("vF"),data:new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}).replace(",",""),html,tipo:g("vS"),mao,pecas:pc};
  if(o.num=="OS "+numOS)numOS++;OS.unshift(o);fechar();salvar();est.tela="os";est.osEd=o;render();toast("OS criada!")}
+function vozORC(){abrir(cab("Falar o orçamento")+`<div class="sub">Fale cliente, veículo, as peças com valor e a mão de obra. Exemplo: <i>"Orçamento para o Carlos, telefone 19 98888 7777, Fiorino placa FUS7D60, compressor 4500, 2 filtros secadores 180 cada, carga de gás 250, mão de obra 600"</i></div>
+ <button class="btn" id="micOS" style="width:100%;margin:6px 0" onclick="ouvirOS(montarORC)">🎙 Toque e fale</button>
+ <div id="stOS" class="sub" style="text-align:center;font-weight:800"></div>
+ <div class="campo"><label>O QUE VOCÊ FALOU (dá para corrigir)</label><textarea id="txtOS" rows="4" placeholder="Ou escreva aqui…"></textarea></div>
+ <button class="btn sec" style="width:100%" onclick="montarORC()">Montar orçamento</button>`)}
+function itensDaFala(txt){const P={um:1,uma:1,dois:2,duas:2,"três":3,tres:3,quatro:4,cinco:5,seis:6};const out=[];
+ const segs=txt.replace(/\s+/g," ").split(/,|;|\.\s|\s+e\s+(?=(?:\d|um|uma|dois|duas|tr[eê]s|quatro|cinco|seis)?\s*[a-zà-ú])/i);
+ for(let g of segs){g=g.trim();if(!g)continue;if(/^(or[cç]amento|cliente|para o|para a|telefone|tel|celular|zap|whats|placa|ve[ií]culo|carro|mec[aâ]nico)\b/i.test(g)&&!/\d{2,}\s*(reais|r\$)?\s*$/i.test(g.replace(/(telefone|tel|celular|zap|whats)\D*[\d\s().-]+/i,"")))continue;
+  if(/m[aã]o\s*de\s*obra/i.test(g)){const v=lerValor(g.replace(/.*m[aã]o\s*de\s*obra/i,""));if(v)out.push({d:"Mão de obra",q:1,u:"un",v});continue}
+  if(/(placa|telefone|tel|celular)\b/i.test(g))continue;
+  let q=1;const mq=g.match(/^(\d+|um|uma|dois|duas|tr[eê]s|quatro|cinco|seis)\s+(?=[a-zà-ú])/i);if(mq){q=+mq[1]||P[mq[1].toLowerCase()]||1;g=g.slice(mq[0].length)}
+  const cada=/cada|unidade|unit[aá]rio/i.test(g);const mv=g.match(/(?:r\$\s*)?(\d+(?:\.\d{3})*(?:,\d{1,2})?)\s*(?:reais|real|r\$|conto)?\s*(?:cada|a unidade|unit[aá]rio)?\s*$/i);let v=0;if(mv){v=lerValor(mv[1]);g=g.slice(0,mv.index)}
+  let d=g.replace(/\b(de|por|custa|custando|vale|fica|ficou|sai|saiu|no valor|valor|a)\s*$/i,"").replace(/^(colocar|trocar|troca de|trocar o|trocar a|um|uma|o|a)\s+/i,"").trim();if(!d)continue;
+  const e=EST.find(x=>x.nome&&(x.nome.toLowerCase()==d.toLowerCase()||d.toLowerCase().includes(x.nome.toLowerCase())&&x.nome.length>3));
+  if(!v&&e)v=+e.p||0;if(!v&&!e)continue;if(v&&q>1&&!cada&&/\btotal\b/i.test(g))v=v/q;
+  out.push({d:d.charAt(0).toUpperCase()+d.slice(1),q,u:e?.un||"un",v,...(e?{pid:e.id}:{})})}
+ return out}
+function montarORC(){const txt=(document.getElementById("txtOS")?.value||"").trim();if(!txt){toast("Fale ou escreva o orçamento primeiro");return}
+ const r=analisarOS(txt);let lim=txt.replace(/^\s*or[cç]amento\s*(para|pro|pra)?\s*/i,"");[r.cli&&new RegExp("(cliente\\s+|para\\s+[oa]\\s+|d[oa]\\s+)?"+r.cli.replace(/ /g,"\\s+"),"i"),/(telefone|tel|celular|zap|whats\w*)\D{0,4}[\d\s().-]{8,}/i,/placa\s*[a-z]{3}[\s-]*\d[\s-]*[a-z0-9][\s-]*\d[\s-]*\d/i,r.titulo&&new RegExp("\\b"+r.titulo.replace(/ /g,"\\s+")+"\\b","i")].filter(Boolean).forEach(x=>lim=lim.replace(x,","));const itens=itensDaFala(lim);
+ if(r.mao&&!itens.some(i=>/m[aã]o de obra/i.test(i.d)))itens.push({d:"Mão de obra",q:1,u:"un",v:r.mao});
+ fechar();est.tela="orc";est.orcEd={n:String(numORC).padStart(4,"0"),novo:true,st:"Rascunho",cli:r.cli,tel:r.tel,doc:"",end:"",vei:r.titulo,placa:r.placa,data:new Date().toISOString().slice(0,10),val:15,desc:0,descTipo:"valor",gar:"",obs:"",itens};render();
+ toast(itens.length?`Montei ${itens.length} ${itens.length>1?"itens":"item"}. Confira e salve.`:"Não achei valores. Confira e complete os itens.")}
 function msgLogin(t,ok){const m=document.getElementById("lgMsg");if(m){m.textContent=t;m.className="lg-msg "+(ok?"ok":"erro")}}
 async function enviarLogin(){const e=lgE.value.trim(),p=lgS.value,b=document.getElementById("lgBtn");if(!e||!p)return msgLogin("Preencha e-mail e senha");if(modoLogin=="criar"){if(p.length<6)return msgLogin("A senha precisa ter pelo menos 6 caracteres");if(p!==(document.getElementById("lgS2")?.value||""))return msgLogin("As senhas não são iguais")}b.disabled=true;b.textContent="Aguarde…";
  try{if(modoLogin=="criar"){const n=document.getElementById("lgN")?.value.trim()||"";const d=await authReq("signup",{email:e,password:p,data:{full_name:n}});if(n){NOME=n;try{localStorage.setItem("gestork_nome",n)}catch(_){}}
