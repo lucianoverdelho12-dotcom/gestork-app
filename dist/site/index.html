@@ -141,6 +141,19 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;ali
  .row{gap:30px;margin-bottom:64px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+
+/* device mockups */
+.stage{position:relative;padding:10px 0 40px}
+.lap{position:relative;width:100%;max-width:640px;margin-left:auto}
+.lap-scr{background:#0c0a09;border:10px solid #0c0a09;border-radius:16px 16px 4px 4px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px #3a3532;overflow:hidden;aspect-ratio:16/10}
+.lap-scr img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.lap-base{height:14px;margin:0 -6%;background:linear-gradient(#57534e,#292524);border-radius:0 0 18px 18px;box-shadow:0 18px 30px rgba(0,0,0,.5)}
+.phone{position:absolute;left:0;bottom:0;width:31%;min-width:150px;max-width:210px;background:#0c0a09;border-radius:30px;padding:7px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px #44403c}
+.phone img{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;border-radius:23px}
+.notch{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:34%;height:16px;background:#0c0a09;border-radius:10px;z-index:2}
+.row .shot .phone{position:relative;left:auto;bottom:auto;width:280px;max-width:none}
+.quote{max-width:820px;margin:60px auto 0;text-align:center}.quote blockquote{margin:0;font-size:clamp(19px,2.2vw,24px);line-height:1.5;font-weight:700;color:#e7e5e4}.quote figcaption{margin-top:18px;color:#a8a29e;font-size:15px}.quote b{color:#fff}
+@media (max-width:900px){.lap{max-width:none}.phone{width:34%}}
 </style>
 </head>
 <body>
@@ -153,17 +166,17 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;ali
 <main>
 <section class="hero" style="padding:0"><div class="w">
  <div>
-  <span class="tag">🔧 Feito dentro de uma oficina de verdade</span>
+  <span class="tag">Feito dentro de uma oficina de verdade</span>
   <h1>Sua oficina inteira <em>no bolso</em>, sem papel e sem planilha.</h1>
   <p class="lead">Ordem de serviço com fotos, orçamento em PDF com a sua marca, estoque com código de barras e finanças por voz. Tudo num app só, no celular e no computador.</p>
   <div class="ctas"><a class="btn btn-o" href="/download/gestork.apk" download>
    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.87-.5l-1.87 3.23a11.5 11.5 0 0 0-9.4 0L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5m10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5"/></svg>Baixar para Android</a>
-   <a class="btn btn-g" href="#baixar">💻 Usar no computador</a></div>
+   <a class="btn btn-g" href="#baixar">Usar no computador</a></div>
   <div class="mini"><span><b>Grátis</b> para começar</span><span><b>Salva sozinho</b> na nuvem</span><span><b>Sem</b> cartão de crédito</span></div>
  </div>
- <div class="phones" aria-hidden="true">
-  <div class="ph a"><img src="img/oseditor.webp" alt="" width="390" height="844"></div>
-  <div class="ph b"><img src="img/main.webp" alt="" width="390" height="844"></div>
+ <div class="stage" aria-hidden="true">
+  <div class="lap"><div class="lap-scr"><img src="img/desktop.webp" alt="" width="1920" height="1140"></div><div class="lap-base"></div></div>
+  <div class="phone"><div class="notch"></div><img src="img/main.webp" alt="" width="780" height="1688"></div>
  </div>
 </div></section>
 
@@ -180,20 +193,15 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;ali
 </div></section>
 
 <section id="os" style="padding-top:20px"><div class="w">
- <div class="row rev"><div class="txt"><div class="kick">Ordem de serviço</div><h3>O histórico completo de cada veículo, do jeito que você já anota.</h3><p>Cada visita fica registrada com a data e o mecânico que fez. Na próxima vez que o caminhão voltar, você sabe exatamente o que foi trocado, a pressão que ficou e o gás que entrou.</p><ul class="chk"><li>Texto com negrito, listas e checklists</li><li>Fotos do serviço e arquivos anexados</li><li>PDF da OS para mandar ao cliente</li><li>Busca por placa, cliente ou número</li></ul></div><div class="shot"><div class="ph"><img src="img/oseditor.webp" alt="Tela de ordem de serviço do Gestork com histórico de visitas" width="390" height="844" loading="lazy"></div></div></div>
- <div class="row inv rev"><div class="txt"><div class="kick">Orçamentos</div><h3>Orçamento bonito, com a sua logo, em menos de um minuto.</h3><p>Escolha as peças do estoque, coloque a mão de obra e mande o PDF pelo WhatsApp. Você acompanha o que está aguardando resposta e o que já foi fechado.</p><ul class="chk"><li>Logo da oficina como marca d'água</li><li>Catálogo de serviços e peças</li><li>Vira nota fiscal com um toque</li></ul></div><div class="shot"><div class="ph"><img src="img/orcamentos.webp" alt="Tela de orçamentos do Gestork" width="390" height="844" loading="lazy"></div></div></div>
- <div class="row rev"><div class="txt"><div class="kick">Finanças</div><h3>Saiba quanto entrou, quanto saiu e para onde foi o dinheiro.</h3><p>Lance falando, sem procurar categoria. O Gestork pergunta se é da empresa ou pessoal e mostra o saldo do mês, as contas fixas e as metas.</p><ul class="chk"><li>Lançamento por voz</li><li>Empresa e pessoal separados</li><li>Contas fixas, metas, limites e fiados</li></ul></div><div class="shot"><div class="ph"><img src="img/financas.webp" alt="Tela de finanças do Gestork" width="390" height="844" loading="lazy"></div></div></div>
+ <div class="row rev"><div class="txt"><div class="kick">Ordem de serviço</div><h3>O histórico completo de cada veículo, do jeito que você já anota.</h3><p>Cada visita fica registrada com a data e o mecânico que fez. Na próxima vez que o caminhão voltar, você sabe exatamente o que foi trocado, a pressão que ficou e o gás que entrou.</p><ul class="chk"><li>Texto com negrito, listas e checklists</li><li>Fotos do serviço e arquivos anexados</li><li>PDF da OS para mandar ao cliente</li><li>Busca por placa, cliente ou número</li></ul></div><div class="shot"><div class="phone"><div class="notch"></div><img src="img/oseditor.webp" alt="Tela de ordem de serviço do Gestork com histórico de visitas" width="390" height="844" loading="lazy"></div></div></div>
+ <div class="row inv rev"><div class="txt"><div class="kick">Orçamentos</div><h3>Orçamento bonito, com a sua logo, em menos de um minuto.</h3><p>Escolha as peças do estoque, coloque a mão de obra e mande o PDF pelo WhatsApp. Você acompanha o que está aguardando resposta e o que já foi fechado.</p><ul class="chk"><li>Logo da oficina como marca d'água</li><li>Catálogo de serviços e peças</li><li>Vira nota fiscal com um toque</li></ul></div><div class="shot"><div class="phone"><div class="notch"></div><img src="img/orcamentos.webp" alt="Tela de orçamentos do Gestork" width="390" height="844" loading="lazy"></div></div></div>
+ <div class="row rev"><div class="txt"><div class="kick">Finanças</div><h3>Saiba quanto entrou, quanto saiu e para onde foi o dinheiro.</h3><p>Lance falando, sem procurar categoria. O Gestork pergunta se é da empresa ou pessoal e mostra o saldo do mês, as contas fixas e as metas.</p><ul class="chk"><li>Lançamento por voz</li><li>Empresa e pessoal separados</li><li>Contas fixas, metas, limites e fiados</li></ul></div><div class="shot"><div class="phone"><div class="notch"></div><img src="img/financas.webp" alt="Tela de finanças do Gestork" width="390" height="844" loading="lazy"></div></div></div>
 </div></section>
 
 <section id="computador" class="dark"><div class="w">
  <div class="sec-h rev"><div class="kick">Também no computador</div><h2>Tela grande para o balcão e o escritório</h2><p>A versão de computador tem layout próprio, com menu no topo e tudo sincronizado com o celular em tempo real.</p></div>
  <div class="desk rev"><div class="bar"><i></i><i></i><i></i></div><img src="img/desktop.webp" alt="Gestork na versão de computador" width="1920" height="1140" loading="lazy"></div>
- <div class="nums">
-  <div class="num rev"><b>5</b><span>módulos num app só</span></div>
-  <div class="num rev"><b>0</b><span>papel e planilha</span></div>
-  <div class="num rev"><b>24h</b><span>dados salvos na nuvem</span></div>
-  <div class="num rev"><b>2</b><span>telas: celular e PC</span></div>
- </div>
+ <figure class="quote rev"><blockquote>“Eu sou mecânico de refrigeração de transporte. Cansei de caderno sujo de graxa, OS perdida e orçamento feito no WhatsApp. Fiz o Gestork para a minha oficina, do jeito que a gente trabalha de verdade.”</blockquote><figcaption><b>Luciano Verdelho</b> · criador do Gestork, Nunes Refrigeração</figcaption></figure></div>
 </div></section>
 
 <section id="baixar"><div class="w">
