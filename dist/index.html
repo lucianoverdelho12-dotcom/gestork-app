@@ -256,6 +256,7 @@ input,select,textarea{border-radius:14px}
 .shine{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}.shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:brilho 3.5s 1s infinite}
 @keyframes brilho{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
 @keyframes entra{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+main.quieto *{animation:none!important}
 main>*{animation:entra .5s cubic-bezier(.2,.8,.2,1) both}
 main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(4){animation-delay:.15s}main>*:nth-child(5){animation-delay:.2s}main>*:nth-child(6){animation-delay:.25s}main>*:nth-child(n+7){animation-delay:.3s}
 #listaServ>*,.lista>*{animation:entra .45s cubic-bezier(.2,.8,.2,1) both}
@@ -497,7 +498,7 @@ function hojeDia(){return new Date().getDate()}
 function statusConta(c){if(c.pago==mesAtual())return ["Paga","fim"];const d=c.dia-hojeDia();if(d<0)return ["Atrasada","urg"];if(d<=3)return [d==0?"Vence hoje":"Vence em "+d+" dia(s)","and"];return ["Dia "+c.dia,""]}
 function entradasMes(w){return LANC.filter(l=>(l.w||"emp")==w&&l.t=="e").reduce((a,l)=>a+l.v,0)}
 function telaFin(){const a=est.abaFin||"resumo",W=est.cart||"emp";
- const abas=W=="emp"?[["resumo","Resumo"],["contas","Contas"],["notas","Notas"],["metas","Metas"],["fiados","Fiados"]]:[["resumo","Resumo"],["contas","Contas"],["metas","Metas"],["limites","Limites"]];
+ const abas=W=="emp"?[["resumo","Resumo"],["rel","Relatório"],["contas","Contas"],["notas","Notas"],["metas","Metas"],["fiados","Fiados"]]:[["resumo","Resumo"],["rel","Relatório"],["contas","Contas"],["metas","Metas"],["limites","Limites"]];
  const ab=abas.some(x=>x[0]==a)?a:"resumo";
  const alerta=CONTAS.filter(c=>c.w==W&&c.pago!=mesAtual()&&c.dia-hojeDia()<=3);
  return `<h2>Finanças</h2>
@@ -506,7 +507,26 @@ function telaFin(){const a=est.abaFin||"resumo",W=est.cart||"emp";
   <button class="voltar" style="margin-top:5px;font-size:12px" onclick="formVoz(false)">ou digite / lance manual ›</button></div></div>
  ${alerta.length?`<div class="card perigo" onclick="est.abaFin='contas';render()" style="cursor:pointer"><div class="it-nome ruim">⚠ ${alerta.length} conta(s) vencendo ou atrasada(s)</div><div class="sub">${alerta.map(c=>esc(c.nome)).join(", ")}</div></div>`:""}
  <div class="abas">${abas.map(([k,t])=>`<button class="${ab==k?"on":""}" onclick="est.abaFin='${k}';render()">${t}</button>`).join("")}</div>
- ${ab=="resumo"?resumoFin()+podeTirar(W):ab=="contas"?telaContas(W):ab=="metas"?telaMetas(W):ab=="limites"?telaLimites():ab=="notas"?telaNotas():telaFiados()}`}
+ ${ab=="resumo"?resumoFin()+podeTirar(W):ab=="rel"?telaRel(W):ab=="contas"?telaContas(W):ab=="metas"?telaMetas(W):ab=="limites"?telaLimites():ab=="notas"?telaNotas():telaFiados()}`}
+function dataLanc(l){if(l.ts)return new Date(l.ts);const m=String(l.data||"").match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m)return new Date((m[3].length==2?"20"+m[3]:m[3])+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0")+"T12:00");return null}
+function periodoRel(){const p=est.relP||"mes",h=new Date();h.setHours(0,0,0,0);let ini=null,fim=new Date(h.getTime()+864e5),nome="";
+ if(p=="hoje"){ini=h;nome="Hoje"}else if(p=="semana"){ini=new Date(h);ini.setDate(h.getDate()-((h.getDay()+6)%7));nome="Esta semana"}else if(p=="mes"){ini=new Date(h.getFullYear(),h.getMonth(),1);nome=h.toLocaleDateString("pt-BR",{month:"long",year:"numeric"})}else if(p=="mesant"){ini=new Date(h.getFullYear(),h.getMonth()-1,1);fim=new Date(h.getFullYear(),h.getMonth(),1);nome=ini.toLocaleDateString("pt-BR",{month:"long",year:"numeric"})}else if(p=="ano"){ini=new Date(h.getFullYear(),0,1);nome=String(h.getFullYear())}else nome="Todo o período";return{p,ini,fim,nome}}
+function lancsRel(W){const P=periodoRel();return LANC.filter(l=>(l.w||"emp")==W&&(!P.ini||((d=>d&&d>=P.ini&&d<P.fim)(dataLanc(l)))))}
+function telaRel(W){const P=periodoRel(),L=lancsRel(W),ent=L.filter(l=>l.t=="e").reduce((a,l)=>a+l.v,0),sai=L.filter(l=>l.t=="s").reduce((a,l)=>a+l.v,0);
+ const ops=[["hoje","Hoje"],["semana","Semana"],["mes","Mês"],["mesant","Mês passado"],["ano","Ano"],["tudo","Tudo"]];
+ const grp={};const porDia=P.p=="hoje"||P.p=="semana"||P.p=="mes"||P.p=="mesant";L.forEach(l=>{const d=dataLanc(l);const k=d?(porDia?d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}):d.toLocaleDateString("pt-BR",{month:"short",year:"2-digit"})):"Sem data";const ord=d?(porDia?d.toISOString().slice(0,10):d.toISOString().slice(0,7)):"0";grp[ord]=grp[ord]||{k,e:0,s:0};grp[ord][l.t=="e"?"e":"s"]+=l.v});
+ const linhas=Object.entries(grp).sort((a,b)=>b[0].localeCompare(a[0])).map(x=>x[1]);const mx=Math.max(1,...linhas.map(g=>Math.max(g.e,g.s)));
+ const cat=(t)=>{const o={};L.filter(l=>l.t==t).forEach(l=>o[l.c||"Outros"]=(o[l.c||"Outros"]||0)+l.v);return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+ const bloco=(tit,arr,tot,cls)=>arr.length?`<div class="card"><div class="rot" style="margin-bottom:8px">${tit}</div>${arr.map(([c,v])=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(c)}</span><span class="mono ${cls}">${R(v)} · ${Math.round(v/tot*100)}%</span></div><div class="cat-barra"><i style="width:${Math.round(v/tot*100)}%;${cls=="ok"?"background:var(--sucesso)":""}"></i></div></div>`).join("")}</div>`:"";
+ return `<div class="abas" style="flex-wrap:wrap">${ops.map(([k,t])=>`<button class="${P.p==k?"on":""}" onclick="est.relP='${k}';render()">${t}</button>`).join("")}</div>
+ <div class="card"><div class="rot">${esc(P.nome)} · ${W=="pes"?"pessoal":"empresa"}</div><div class="num ${ent-sai>=0?"ok":"ruim"}">${R(ent-sai)}</div>
+  <div class="grade" style="margin-top:8px"><div><div class="rot">Entrou</div><div class="mono ok" style="font-weight:700">${R(ent)}</div></div><div><div class="rot">Saiu</div><div class="mono ruim" style="font-weight:700">${R(sai)}</div></div></div>
+  <div class="sub" style="margin-top:6px">${L.length} lançamento(s)</div></div>
+ ${linhas.length?`<div class="card"><div class="rot" style="margin-bottom:10px">${porDia?"Dia a dia":"Mês a mês"}</div>${linhas.map(g=>`<div style="display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;margin-bottom:8px"><span class="mono" style="font-size:12px">${g.k}</span><div><div style="display:flex;align-items:center;gap:6px"><i style="display:block;height:7px;border-radius:4px;background:var(--sucesso);width:${Math.max(2,g.e/mx*100)}%"></i><span class="mono ok" style="font-size:11.5px;white-space:nowrap">${g.e?R(g.e):""}</span></div><div style="display:flex;align-items:center;gap:6px;margin-top:3px"><i style="display:block;height:7px;border-radius:4px;background:var(--critico);width:${Math.max(2,g.s/mx*100)}%"></i><span class="mono ruim" style="font-size:11.5px;white-space:nowrap">${g.s?R(g.s):""}</span></div></div></div>`).join("")}</div>`:`<div class="sub">Nenhum lançamento nesse período.</div>`}
+ ${bloco("De onde veio o dinheiro",cat("e"),ent||1,"ok")}${bloco("Para onde foi o dinheiro",cat("s"),sai||1,"ruim")}
+ ${L.length?`<h3>Lançamentos do período</h3>${L.map(l=>`<div class="item"><div class="ic">${l.t=="e"?"↓":"↑"}</div><div><div class="it-nome">${esc(l.d)}</div><div class="it-meta">${esc(l.c)} · ${esc(l.data||"")}</div></div><div class="dir mono ${l.t=="e"?"ok":"ruim"}" style="font-weight:600">${l.t=="e"?"+":"−"} ${R(l.v)}</div><button class="os-lixo" title="Apagar" onclick="lixoLanc(${LANC.indexOf(l)})">🗑</button></div>`).join("")}
+ <button class="btn sec" style="width:100%;margin-top:12px;color:var(--critico)" onclick="apagarPeriodo('${W}')">🗑 Apagar todos os lançamentos de ${esc(P.nome.toLowerCase())}</button>`:""}`}
+function apagarPeriodo(W){const L=lancsRel(W),P=periodoRel();if(!L.length)return;confirmar("Apagar "+L.length+" lançamento(s)?",`Todos os lançamentos de ${P.nome.toLowerCase()} (${W=="pes"?"pessoal":"empresa"}) serão apagados. Não dá para desfazer.`,"Apagar tudo",()=>{const set=new Set(L);for(let i=LANC.length-1;i>=0;i--)if(set.has(LANC[i]))LANC.splice(i,1);salvar();render();toast(L.length+" lançamento(s) apagados")})}
 function podeTirar(W){if(W!="emp")return "";const pend=CONTAS.filter(c=>c.w=="emp"&&c.pago!=mesAtual()).reduce((a,c)=>a+c.v,0),reserva=METAS.filter(m=>m.w=="emp").reduce((a,m)=>a+entradasMes("emp")*m.pct/100,0),livre=saldo("emp")-pend-reserva;
  return `<div class="card"><div class="rot">💡 Quanto dá para tirar este mês</div><div class="num ${livre>0?"ok":"ruim"}">${R(Math.max(0,livre))}</div>
  <div class="det"><span>Saldo da empresa</span><span class="mono">${R(saldo("emp"))}</span></div><div class="det"><span>Contas fixas ainda a pagar</span><span class="mono ruim">− ${R(pend)}</span></div><div class="det"><span>Guardar para as metas</span><span class="mono ruim">− ${R(reserva)}</span></div>
@@ -522,7 +542,7 @@ function formConta(id){const c=id?CONTAS.find(x=>x.id==id):{nome:"",v:0,dia:10,w
  <button class="btn" onclick="salvarConta(${id||0})">Salvar</button>${id?`<button class="btn sec" style="color:var(--critico)" onclick="confirmar('Excluir conta?','${esc(c.nome)} sai da lista de contas fixas.','Excluir',()=>{CONTAS.splice(CONTAS.findIndex(x=>x.id==${id}),1);render()})">Excluir conta</button>`:""}`)}
 function salvarConta(id){const nome=cN.value.trim();if(!nome)return toast("Dê um nome");const d={nome,v:n2(cV.value),dia:Math.min(31,Math.max(1,parseInt(cD.value)||1)),w:cwP.classList.contains("on")?"pes":"emp"};
  if(id)Object.assign(CONTAS.find(x=>x.id==id),d);else CONTAS.push({id:Date.now(),pago:"",...d});fechar();render();toast("Conta salva")}
-function pagarConta(id){const c=CONTAS.find(x=>x.id==id);confirmar("Marcar como paga?",`${esc(c.nome)} — ${R(c.v)}. Vai entrar como saída em ${c.w=="emp"?"Empresa":"Pessoal"}.`,"Pagar",()=>{c.pago=mesAtual();LANC.unshift({d:c.nome,v:c.v,t:"s",c:c.w=="emp"?"Contas":"Contas",w:c.w,data:"Hoje"});render();toast("Conta paga")})}
+function pagarConta(id){const c=CONTAS.find(x=>x.id==id);confirmar("Marcar como paga?",`${esc(c.nome)} — ${R(c.v)}. Vai entrar como saída em ${c.w=="emp"?"Empresa":"Pessoal"}.`,"Pagar",()=>{c.pago=mesAtual();LANC.unshift({d:c.nome,v:c.v,t:"s",c:c.w=="emp"?"Contas":"Contas",w:c.w,data:new Date().toLocaleDateString("pt-BR"),ts:Date.now()});render();toast("Conta paga")})}
 document.addEventListener("DOMContentLoaded",()=>{})
 function telaMetas(W){const L=METAS.filter(m=>m.w==W),ent=entradasMes(W),pctTot=L.reduce((a,m)=>a+m.pct,0);
  return `<div class="card"><div class="rot">Entradas do mês</div><div class="num ok" style="font-size:18px">${R(ent)}</div>
@@ -552,7 +572,7 @@ function telaFiados(){return `<div class="card perigo"><div class="rot">Total a 
  ${FIADOS.map(f=>`<div class="item"><div class="ic">👤</div><div><div class="it-nome">${esc(f.cli)}</div><div class="it-meta">vence ${f.venc}</div></div><div class="dir mono" style="font-weight:600">${R(f.v)}</div></div>`).join("")}
  <button class="btn sec" onclick="toast('Lembrete enviado por WhatsApp')">Cobrar pelo WhatsApp</button>`}
 
-function proLabore(){abrir(cab("Tirar pró-labore")+`<div class="sub">Sai do caixa da empresa e entra no seu pessoal. Assim você vê o lucro real da empresa e quanto foi para casa.</div><div class="campo"><label>Valor</label><input id="plV" class="mono" inputmode="decimal" style="font-size:20px;font-weight:600" placeholder="0,00"></div><button class="btn" onclick="const v=n2(plV.value);if(!v)return toast('Informe o valor');LANC.unshift({d:'Pró-labore',v,t:'s',c:'Pró-labore',w:'emp',data:'Hoje'},{d:'Pró-labore da empresa',v,t:'e',c:'Pró-labore',w:'pes',data:'Hoje'});fechar();render();toast('Pró-labore de '+R(v)+' registrado')">Confirmar</button>`)}
+function proLabore(){abrir(cab("Tirar pró-labore")+`<div class="sub">Sai do caixa da empresa e entra no seu pessoal. Assim você vê o lucro real da empresa e quanto foi para casa.</div><div class="campo"><label>Valor</label><input id="plV" class="mono" inputmode="decimal" style="font-size:20px;font-weight:600" placeholder="0,00"></div><button class="btn" onclick="const v=n2(plV.value);if(!v)return toast('Informe o valor');LANC.unshift({d:'Pró-labore',v,t:'s',c:'Pró-labore',w:'emp',data:new Date().toLocaleDateString('pt-BR'),ts:Date.now()},{d:'Pró-labore da empresa',v,t:'e',c:'Pró-labore',w:'pes',data:new Date().toLocaleDateString('pt-BR'),ts:Date.now()});fechar();render();toast('Pró-labore de '+R(v)+' registrado')">Confirmar</button>`)}
 
 function n2(v){return parseFloat(String(v||"0").replace(/\./g,"").replace(",","."))||0}
 /* ---------- ORDEM DE SERVIÇO ---------- */
@@ -1231,7 +1251,7 @@ function mostrarRasc(txt){const r=rasc;document.getElementById("vozRes").innerHT
   <div><label>Categoria</label><div class="cats">${catsDe(r.w,r.tipo).map(c=>`<button class="${c==r.cat?"on":""}" onclick="rasc.cat='${c}';mostrarRasc(\`${esc(txt)}\`)">${c}</button>`).join("")}</div></div>
   <button class="btn" onclick="confirmarLanc()">Confirmar lançamento</button>
  </div>`}
-function confirmarLanc(){if(!rasc.v){toast("Informe o valor");return}if(!rasc.cat){toast("Escolha a categoria");return}LANC.unshift({d:rasc.d||rasc.cat,v:rasc.v,t:rasc.tipo,c:rasc.cat,w:rasc.w,data:"Hoje"});fechar();est.tela="financas";est.cart=rasc.w;est.abaFin="resumo";render();toast((rasc.tipo=="e"?"Entrada":"Saída")+" de "+R(rasc.v)+" lançada")}
+function confirmarLanc(){if(!rasc.v){toast("Informe o valor");return}if(!rasc.cat){toast("Escolha a categoria");return}LANC.unshift({d:rasc.d||rasc.cat,v:rasc.v,t:rasc.tipo,c:rasc.cat,w:rasc.w,data:new Date().toLocaleDateString("pt-BR"),ts:Date.now()});fechar();est.tela="financas";est.cart=rasc.w;est.abaFin="resumo";render();toast((rasc.tipo=="e"?"Entrada":"Saída")+" de "+R(rasc.v)+" lançada")}
 
 /* ---------- RENDER ---------- */
 function barrinha(){const l=document.getElementById("lista6"),p=document.getElementById("polegar");if(!l||!p)return;
@@ -1252,7 +1272,7 @@ function desenharMenu(){const m=document.getElementById("menu");let i=ABAS.findI
  m.querySelectorAll(".nv-itens button").forEach((x,j)=>x.classList.toggle("on",j==i))}
 window.addEventListener("resize",()=>desenharMenu());
 function render(){
- const t=document.getElementById("tela"),y=t.scrollTop,manter=(est.osEd||est.orcEd)&&render.ult==est.tela+(est.osEd?.id||est.orcEd?.n);t.innerHTML=TELAS[est.tela]();t.scrollTop=manter?y:0;render.ult=est.tela+(est.osEd?.id||est.orcEd?.n);
+ const t=document.getElementById("tela"),y=t.scrollTop,chave=est.tela+(est.osEd?.id||est.orcEd?.n||""),mesma=render.ult==chave,manter=(est.osEd||est.orcEd)&&mesma;t.classList.toggle("quieto",mesma);t.innerHTML=TELAS[est.tela]();if(mesma)t.scrollTop=y;if(!mesma)t.scrollTop=manter?y:0;render.ult=chave;
  desenharMenu();
  {const b=document.getElementById("badge"),n=faltando();b.textContent=n;b.style.display=est.notif.geral&&n?"":"none"}
  const l=document.getElementById("lista6");if(l){l.onscroll=barrinha;requestAnimationFrame(barrinha)}
