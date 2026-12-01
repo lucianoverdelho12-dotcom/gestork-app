@@ -437,7 +437,7 @@ inicio:()=>{const ult=recentes().slice(0,6);const esp=ORC.filter(o=>o.st=="Envia
 os:()=>{
  if(est.osEd)return editorOS();
  return `<h2>Ordens de serviço</h2>
- <button class="btn" onclick="novaOS()">+ Nova OS</button>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" onclick="novaOS()">+ Nova OS</button><button class="btn sec" onclick="vozOS()">🎙 Falar a OS</button></div>
  <input id="buscaOS" placeholder="🔍 Buscar em todas as OS (título, placa ou número)…" value="${esc(est.qOS||"")}" oninput="est.qOS=this.value;listaOS()">
  <h3 id="tituloLista">${est.qOS?"Resultados":"Recentes"} <small id="contaLista"></small></h3>
  <div id="listaServ" style="display:flex;flex-direction:column;gap:8px">${htmlListaOS()}</div>`},
@@ -616,6 +616,53 @@ async function importarNuve(){const msg=t=>{const m=document.getElementById("nvM
    OS.splice(0,OS.length,...os);EST.splice(0,EST.length,...est);ORC.splice(0,ORC.length,...orc);LANC.splice(0,LANC.length,...lanc);FIADOS.splice(0,FIADOS.length,...fi);numOS=maxN+1;numORC=Math.max(0,...D.orcamentos.map(o=>+o.numero||0))+1;
    render();toast("Salvando na nuvem…");const ok=await nuvem().catch(()=>false);toast(ok?`Pronto! ${os.length} OS importadas`:"Importado no aparelho, mas não consegui salvar na nuvem. Tente de novo com internet.")})}
  catch(x){msg(x.message);b.disabled=false}}
+let recOS=null;
+function vozOS(){abrir(cab("Falar a OS")+`<div class="sub">Fale do jeito que você explicaria. Exemplo: <i>"Cliente João Silva, telefone 19 99999 8888, Fiorino placa FUS7D60, carga de gás e troca do filtro secador, mão de obra 350 reais, mecânico Jé"</i></div>
+ <button class="btn" id="micOS" style="width:100%;margin:6px 0" onclick="ouvirOS()">🎙 Toque e fale</button>
+ <div id="stOS" class="sub" style="text-align:center;font-weight:800"></div>
+ <div class="campo"><label>O QUE VOCÊ FALOU (dá para corrigir)</label><textarea id="txtOS" rows="4" placeholder="Ou escreva aqui…"></textarea></div>
+ <button class="btn sec" style="width:100%" onclick="montarOS()">Montar OS</button>`)}
+function ouvirOS(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById("stOS"),b=document.getElementById("micOS");
+ if(recOS){recOS.stop();return}
+ if(!SR){st.textContent="Este navegador não liberou o microfone. Escreva no campo abaixo.";return}
+ const base=txtOS.value?txtOS.value.trim()+" ":"";recOS=new SR();recOS.lang="pt-BR";recOS.interimResults=true;recOS.continuous=true;
+ recOS.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript+" ";txtOS.value=(base+t).replace(/\s+/g," ").trim()};
+ recOS.onend=()=>{recOS=null;b.textContent="🎙 Toque e fale";st.textContent=txtOS.value?"Confira o texto e toque em Montar OS":"";if(txtOS.value)montarOS()};
+ recOS.onerror=ev=>{st.textContent=ev.error=="not-allowed"?"Permita o uso do microfone":"Não entendi, tente de novo"};
+ recOS.start();b.textContent="⏹ Parar";st.textContent="Ouvindo… fale tudo e toque em Parar"}
+const NUMS={um:1,uma:1,dois:2,duas:2,"três":3,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,cem:100,cento:100,duzentos:200,trezentos:300,quatrocentos:400,quinhentos:500,seiscentos:600,setecentos:700,oitocentos:800,novecentos:900,mil:1000};
+function lerValor(t){const m=t.match(/(\d+(?:\.\d{3})*(?:,\d{1,2})?)/);if(!m)return 0;return +m[1].replace(/[.\s]/g,"").replace(",",".")||0}
+function analisarOS(txt){const t=" "+txt.replace(/\s+/g," ")+" ",low=t.toLowerCase(),r={cli:"",tel:"",placa:"",titulo:"",tipo:"",mao:0,pecas:0,mec:"",servico:""};
+ const dig=t.replace(/[^\d]/g," ");const tel=t.match(/(?:tel(?:efone)?|cel(?:ular)?|zap|whats(?:app)?|n[uú]mero)\D{0,4}((?:\(?\d{2}\)?[\s.-]*)?9?[\s.-]*\d{4}[\s.-]*\d{4})/i)||t.match(/(\(?\d{2}\)?\s*9\s*\d{4}[\s-]*\d{4})/);if(tel)r.tel=tel[1].replace(/\D/g,"");
+ const cap1=x=>x.toLowerCase().split(" ").map(w=>/^(d[aoe]s?|e)$/.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
+ const comp=t.toUpperCase().replace(/[\s-]/g,"");const pl=comp.match(/PLACA([A-Z]{3}\d[A-Z0-9]\d{2})/)||comp.match(/([A-Z]{3}\d[A-Z]\d{2})/)||comp.match(/(?:^|[^A-Z])([A-Z]{3}\d{4})(?!\d)/);if(pl)r.placa=pl[1];
+ const cl=t.match(/(?:cliente|client|dono|para o|para a|do senhor|da senhora|seu|dona)\s+(?:é\s+|e\s+)?([A-ZÁ-Úa-zá-ú]+(?:\s+(?:d[aoe]s?\s+)?[A-ZÁ-Úa-zá-ú]+){0,3}?)(?=\s*(?:,|\.|telefone|tel|celular|zap|whats|placa|carro|caminh|van|fiorino|ve[ií]culo|servi|limp|troc|carg|vaza|instal|manuten|revis|lav|consert|arrum|diagn|fez|fazer|precisa|m[aã]o|$|\s(?:da|do)\s+(?:fiorino|van|master|sprinter|ducato)))/i);if(cl)r.cli=cl[1].trim();
+ const VEI="fiorino|master|sprinter|ducato|boxer|jumper|jumpy|expert|daily|iveco|accelo|atego|axor|actros|constellation|costellation|delivery|worker|cargo|hr|bongo|kombi|saveiro|strada|montana|toro|s10|hilux|ranger|amarok|partner|kangoo|doblo|vuc|truck|caminhão|caminhao|van|furgão|furgao|baú|bau|scania|volvo|mercedes|volks|vw|ford|fiat|renault|peugeot|citro[eë]n|hyundai|kia";
+ const ve=t.match(new RegExp("\\b("+VEI+")\\b([\\wÀ-ú ]{0,18}?)(?=\\s*(?:,|\\.|placa|d[oa]\\s|cliente|servi|m[aã]o|$))","i"));if(!r.cli){const dc=t.match(new RegExp("\\b(?:"+VEI+")\\b[\\wÀ-ú ]{0,12}?\\s+d[oa]\\s+(?:senhor\\s+|seu\\s+|dona\\s+)?([A-Za-zÁ-Úá-ú]+(?:\\s+[A-Za-zÁ-Úá-ú]+)?)(?=\\s+(?:placa|telefone|tel|,)|,|$)","i"));if(dc)r.cli=dc[1]}if(ve)r.titulo=(ve[1]+ve[2]).trim().toUpperCase();
+ const TIPOS=[["carga de gás|carga de gas|completar gás|completar gas|recarga","Carga de gás"],["compressor","Troca de compressor"],["vazamento","Reparo de vazamento"],["instala","Instalação"],["manuten|revis|preventiva","Manutenção preventiva"],["limpeza|lavar|lavagem|higieniz","Limpeza"],["\\b(el[eé]tric\\w*|fios?|fus[ií]vel|rel[eé]|comando|pressostato)\\b","Elétrica"],["mangueira","Troca de mangueira"],["condensador","Condensador"],["evaporador","Evaporador"],["termostato|termômetro|termometro|rel[oó]gio","Controle de temperatura"],["diagn[oó]stico|olhar|avaliar|verificar","Diagnóstico"]];
+ r.tipo=TIPOS.filter(([k])=>new RegExp(k,"i").test(low)).map(x=>x[1]).slice(0,3).join(", ")||"Serviço";
+ const mo=t.match(/m[aã]o\s*de\s*obra\D{0,12}(\d[\d.,\s]*)/i);if(mo)r.mao=lerValor(mo[1]);else{const v=t.match(/(?:valor|cobrar|cobrei|fica|ficou|total)\D{0,10}(\d[\d.,\s]*)/i);if(v)r.mao=lerValor(v[1])}
+ const pc=t.match(/pe[cç]as?\D{0,12}(\d[\d.,\s]*)\s*(?:reais|r\$)/i);if(pc)r.pecas=lerValor(pc[1]);
+ const mm=(typeof MECS!="undefined"?MECS:[]).find(m=>new RegExp("\\b"+m.split(" ")[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(t));const mt=t.match(/mec[aâ]nico\s+([A-ZÁ-Úa-zá-ú]+)/i);r.mec=mm||(mt?mt[1].replace(/\b\w/g,c=>c.toUpperCase()):"");
+ const sv=t.match(/(?:servi[cç]o|fazer|fez|fizemos|trocar|troca|trocou|precisa)\s*(?:de|foi|:)?\s*(.+?)(?=,?\s*(?:m[aã]o\s*de\s*obra|valor|mec[aâ]nico|cliente|telefone|placa|$))/i);r.servico=(sv?sv[0]:txt).trim();
+ r.cli=r.cli?cap1(r.cli):"";{let rest=txt;[new RegExp("cliente\\s+"+(r.cli||"\\S+").replace(/ /g,"\\s+")+",?","i"),/(tel(efone)?|celular|zap)\D{0,4}[\d\s().-]{8,},?/i,/placa\s*[a-z]{3}[\s-]*\d[\s-]*[a-z0-9][\s-]*\d[\s-]*\d,?/i,/(m[aã]o\s*de\s*obra|valor|pe[cç]as?)\D{0,12}[\d.,]+\s*(reais)?,?/gi,/mec[aâ]nico\s+\S+,?/i].forEach(x=>rest=rest.replace(x,""));if(r.titulo)rest=rest.replace(new RegExp(r.titulo,"i"),"");if(r.cli)rest=rest.replace(new RegExp("\\b(d[oa]\\s+)?"+r.cli.replace(/ /g,"\\s+"),"i"),"");if(r.mec)rest=rest.replace(new RegExp("\\b(o|a)?\\s*"+r.mec+"(\\s+que\\s+fez)?","i"),"");rest=rest.replace(/\s+/g," ").replace(/^[\s,.]+|[\s,.]+$/g,"").replace(/\s*,\s*,/g,",");if(rest.length>=r.servico.length||!sv)r.servico=rest}
+ return r}
+function montarOS(){const txt=(document.getElementById("txtOS")?.value||"").trim();if(!txt){toast("Fale ou escreva a OS primeiro");return}const r=analisarOS(txt);est.vozOS=r;est.vozTxt=txt;
+ const c=(id,l,v,ex="")=>`<div class="campo"><label>${l}</label><input id="${id}" value="${esc(String(v||""))}" ${ex}></div>`;
+ abrir(cab("Confira a OS")+`<div class="sub">Montei com o que você falou. Corrija o que precisar e confirme.</div>
+ ${c("vT","VEÍCULO / TÍTULO",r.titulo)}
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${c("vP","PLACA",r.placa,'style="text-transform:uppercase"')}${c("vN","Nº DA OS","OS "+numOS)}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${c("vC","CLIENTE",r.cli)}${c("vF","TELEFONE",r.tel,'inputmode="tel"')}</div>
+ ${c("vS","TIPO DE SERVIÇO",r.tipo)}
+ <div class="campo"><label>O QUE FOI FEITO</label><textarea id="vD" rows="3">${esc(r.servico)}</textarea></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">${c("vM","MÃO DE OBRA (R$)",r.mao||"",'inputmode="decimal"')}${c("vPc","PEÇAS (R$)",r.pecas||"",'inputmode="decimal"')}${c("vMe","MECÂNICO",r.mec)}</div>
+ <div class="acoes"><button class="btn sec" onclick="vozOS();setTimeout(()=>{txtOS.value=est.vozTxt},50)">← Voltar</button><button class="btn" onclick="confirmarVozOS()">✓ Criar OS</button></div>`)}
+function confirmarVozOS(){const g=id=>document.getElementById(id).value.trim(),num=v=>+String(v).replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3})/g,"").replace(",",".")||0;
+ const mao=num(g("vM")),pc=num(g("vPc")),hoje=new Date().toLocaleDateString("pt-BR"),mec=g("vMe").toUpperCase();
+ const linhas=g("vD").split(/\n|;|\.\s|,\s(?=[a-zà-ú]+r\b|troc|fez|lav|colo)/i).map(x=>x.trim()).filter(Boolean);
+ const html=`<p><strong>DATA: ${hoje}</strong></p>${mec?`<p><strong>MECÂNICO: ${esc(mec)}</strong></p>`:""}<p><strong>SERVIÇO: ${esc(g("vS").toUpperCase())}</strong></p><ul>${linhas.map(l=>`<li><p>${esc(l.toUpperCase())}</p></li>`).join("")}</ul>${mao||pc?`<p><strong>MÃO DE OBRA: ${R(mao)}</strong>${pc?`<br><strong>PEÇAS: ${R(pc)}</strong><br><strong>TOTAL: ${R(mao+pc)}</strong>`:""}</p>`:""}`;
+ const o={id:Date.now(),titulo:g("vT").toUpperCase(),placa:g("vP").toUpperCase().replace(/\s/g,""),num:g("vN")||"OS "+numOS,cli:g("vC"),tel:g("vF"),data:new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}).replace(",",""),html,tipo:g("vS"),mao,pecas:pc};
+ if(o.num=="OS "+numOS)numOS++;OS.unshift(o);fechar();salvar();est.tela="os";est.osEd=o;render();toast("OS criada!")}
 function msgLogin(t,ok){const m=document.getElementById("lgMsg");if(m){m.textContent=t;m.className="lg-msg "+(ok?"ok":"erro")}}
 async function enviarLogin(){const e=lgE.value.trim(),p=lgS.value,b=document.getElementById("lgBtn");if(!e||!p)return msgLogin("Preencha e-mail e senha");if(modoLogin=="criar"){if(p.length<6)return msgLogin("A senha precisa ter pelo menos 6 caracteres");if(p!==(document.getElementById("lgS2")?.value||""))return msgLogin("As senhas não são iguais")}b.disabled=true;b.textContent="Aguarde…";
  try{if(modoLogin=="criar"){const n=document.getElementById("lgN")?.value.trim()||"";const d=await authReq("signup",{email:e,password:p,data:{full_name:n}});if(n){NOME=n;try{localStorage.setItem("gestork_nome",n)}catch(_){}}
