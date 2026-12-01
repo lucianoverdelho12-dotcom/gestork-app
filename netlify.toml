@@ -1,5 +1,5 @@
 [build]
-  publish = "."
+  publish = "dist"
   command = "echo sem build"
 [[headers]]
   for = "/*"
