@@ -1,5 +1,6 @@
 [build]
   publish = "."
+  command = "echo sem build"
 [[headers]]
   for = "/*"
   [headers.values]
