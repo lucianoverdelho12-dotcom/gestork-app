@@ -356,6 +356,29 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 .os-lixo:hover{opacity:1;background:color-mix(in srgb,var(--critico) 14%,transparent)}
 .editor .barra{position:sticky;top:46px;z-index:15;background:var(--superficie,var(--card,#fff));border-radius:16px 16px 0 0}
 @media (min-width:900px){.editor .barra{top:0}}
+
+/* barra flutuante mais leve */
+@media (max-width:899px),(display-mode:standalone){
+.menu{height:86px!important;margin-bottom:env(safe-area-inset-bottom)!important}
+.nv-svg{height:96px!important;bottom:0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.22)) drop-shadow(0 1px 2px rgba(0,0,0,.12))!important}
+.nv-path{fill:color-mix(in srgb,var(--nav,#1c1917) 94%,transparent)!important}
+.nv-bola{width:46px!important;height:46px!important;margin-left:-23px!important;bottom:50px!important;outline-width:2px!important;box-shadow:0 8px 18px rgba(234,106,18,.4)!important}
+.nv-bola svg{width:20px;height:20px}
+.nv-itens{left:40px!important;right:40px!important;bottom:18px!important;height:44px!important}
+.nv-itens button{font-size:10px!important;gap:3px!important}
+.nv-itens button div svg{width:19px;height:19px}
+}
+/* carrossel de OS na home */
+.carrossel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-padding:0 16px}
+.carrossel::-webkit-scrollbar{display:none}
+.carrossel>*{flex:0 0 86%;scroll-snap-align:start;margin:0!important}
+.pontos{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:-2px;position:relative}
+.pontos i{width:7px;height:7px;border-radius:99px;background:var(--linha);transition:width .25s,background .25s}
+.pontos i.on{width:20px;background:var(--acao)}
+.dica-lado{position:absolute;right:0;font-size:11.5px;font-weight:800;color:var(--murmurio-tinta,#78716c);transition:opacity .3s;animation:empurra 1.6s ease-in-out infinite}
+.dica-lado b{color:var(--acao);font-size:14px}
+@keyframes empurra{50%{transform:translateX(4px)}}
+@media (min-width:900px){.carrossel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}.carrossel>*{flex:none}.pontos{display:none}}
 </style>
 </head>
 <body>
@@ -427,7 +450,7 @@ const faltando=()=>EST.filter(e=>e.q<e.min).length;
 
 /* ---------- TELAS ---------- */
 const TELAS={
-inicio:()=>{const ult=recentes().slice(0,6);const esp=ORC.filter(o=>o.st=="Enviado");return `
+inicio:()=>{const ult=recentes().slice(0,3);const esp=ORC.filter(o=>o.st=="Enviado");return `
  <div><h2>${(h=>h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")(new Date().getHours())}${NOME?", "+esc(NOME.split(" ")[0]):""}</h2><div class="sub">${(d=>d.charAt(0).toUpperCase()+d.slice(1))(new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}))}</div>
  ${est.notif.estoque&&faltando()?`<div class="alerta"><i></i>${faltando()} ${faltando()==1?"item precisa":"itens precisam"} de reposição</div>`:""}</div>
 <div class="heroi"><div class="shine"></div><div class="h-rot">Saldo do mês</div><div class="h-num">${R(saldo())}</div>
@@ -437,7 +460,7 @@ inicio:()=>{const ult=recentes().slice(0,6);const esp=ORC.filter(o=>o.st=="Envia
   <div class="card stat" onclick="est.abaFin='fiados';ir('financas')"><span class="tile">${svgI("fin",18)}</span><div class="rot">A receber</div><div class="num" style="font-size:19px">${R(FIADOS.reduce((a,f)=>a+f.v,0))}</div></div>
  </div>
  <h3>Últimas ordens de serviço <small>${ult.length} de ${OS.length}</small></h3>
- ${ult.length?`<div class="rolagem"><div class="lista" id="lista6">${ult.map(itemOS).join("")}</div><div class="trilho"><div class="polegar" id="polegar"></div></div></div>${ult.length>3?'<div class="dica">↕ Role a lista para ver as outras</div>':""}`:`<div class="vazio">Nenhuma OS ainda.<br>Toque em <b>+ Nova OS</b> para criar a primeira.</div>`}
+ ${ult.length?`<div class="carrossel" id="lista6">${ult.map(itemOS).join("")}</div>${ult.length>1?`<div class="pontos" id="pontos">${ult.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}<span class="dica-lado">deslize <b>›</b></span></div>`:""}`:`<div class="vazio">Nenhuma OS ainda.<br>Toque em <b>+ Nova OS</b> para criar a primeira.</div>`}
  <h3>Orçamento esperando resposta</h3>
  ${esp.slice(0,1).map(itemORC).join("")||'<div class="sub">Nenhum no momento</div>'}`},
 os:()=>{
@@ -1254,18 +1277,15 @@ function mostrarRasc(txt){const r=rasc;document.getElementById("vozRes").innerHT
 function confirmarLanc(){if(!rasc.v){toast("Informe o valor");return}if(!rasc.cat){toast("Escolha a categoria");return}LANC.unshift({d:rasc.d||rasc.cat,v:rasc.v,t:rasc.tipo,c:rasc.cat,w:rasc.w,data:new Date().toLocaleDateString("pt-BR"),ts:Date.now()});fechar();est.tela="financas";est.cart=rasc.w;est.abaFin="resumo";render();toast((rasc.tipo=="e"?"Entrada":"Saída")+" de "+R(rasc.v)+" lançada")}
 
 /* ---------- RENDER ---------- */
-function barrinha(){const l=document.getElementById("lista6"),p=document.getElementById("polegar");if(!l||!p)return;
- const tr=p.parentElement.clientHeight,prop=l.clientHeight/l.scrollHeight,h=Math.max(24,tr*prop);
- p.style.height=h+"px";p.style.top=(l.scrollTop/(l.scrollHeight-l.clientHeight||1))*(tr-h)+"px";
- p.parentElement.style.visibility=prop>=1?"hidden":"visible"}
+function barrinha(){const l=document.getElementById("lista6"),p=document.getElementById("pontos");if(!l||!p)return;const c=l.children[0];if(!c)return;const w=c.getBoundingClientRect().width+12,k=Math.round(l.scrollLeft/w);p.querySelectorAll("i").forEach((d,n)=>d.classList.toggle("on",n==k));const dl=p.querySelector(".dica-lado");if(dl)dl.style.opacity=l.scrollLeft+l.clientWidth>=l.scrollWidth-4?0:1}
 const SVGI={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',os:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',orc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/>',est:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',fin:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/>',plus:'<path d="M12 5v14M5 12h14"/>',alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',van:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/>'};
 const svgI=(n,s=21)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVGI[n]}</svg>`;
 const ABAS=[["inicio","home","Início"],["os","os","OS"],["orc","orc","Orçam."],["estoque","est","Estoque"],["financas","fin","Finanças"]];
-function caminhoMenu(w,cx){const t=26,d=42,r=8,H=110;return `M0 ${t+r} Q0 ${t} ${r} ${t} H${cx-48} Q${cx-32} ${t} ${cx-29} ${t+13} Q${cx-20} ${t+d} ${cx} ${t+d} Q${cx+20} ${t+d} ${cx+29} ${t+13} Q${cx+32} ${t} ${cx+48} ${t} H${w-r} Q${w} ${t} ${w} ${t+r} V${H} H0Z`}
+function caminhoMenu(w,cx){const M=12,t=30,B=84,R=20,d=30;cx=Math.max(M+R+38,Math.min(w-M-R-38,cx));return `M${M} ${t+R} Q${M} ${t} ${M+R} ${t} H${cx-38} Q${cx-27} ${t} ${cx-24} ${t+11} Q${cx-17} ${t+d} ${cx} ${t+d} Q${cx+17} ${t+d} ${cx+24} ${t+11} Q${cx+27} ${t} ${cx+38} ${t} H${w-M-R} Q${w-M} ${t} ${w-M} ${t+R} V${B-R} Q${w-M} ${B} ${w-M-R} ${B} H${M+R} Q${M} ${B} ${M} ${B-R}Z`}
 function desenharMenu(){const m=document.getElementById("menu");let i=ABAS.findIndex(a=>a[0]==est.tela);if(i<0)i=0;
  if(!m.querySelector(".nv-svg")){m.innerHTML=`<svg class="nv-svg" aria-hidden="true"><path class="nv-path"/></svg><span class="nv-bola"><span class="nv-ico"></span></span><div class="nv-itens"><div class="nv-marca">${document.querySelector(".marca")?.innerHTML||""}</div>${ABAS.map(([k,ic,n])=>`<button data-k="${k}" onclick="ir('${k}')"><div>${svgI(ic)}</div><span>${n}</span></button>`).join("")}</div>`}
- const w=m.clientWidth||360,pad=30,iw=(w-pad*2)/ABAS.length,cx=Math.round(pad+iw*(i+.5));
- const svg=m.querySelector(".nv-svg");svg.setAttribute("viewBox",`0 0 ${w} 110`);svg.setAttribute("width",w);
+ const w=m.clientWidth||360,pad=40,iw=(w-pad*2)/ABAS.length,cx=Math.round(pad+iw*(i+.5));
+ const svg=m.querySelector(".nv-svg");svg.setAttribute("viewBox",`0 0 ${w} 96`);svg.setAttribute("width",w);
  m.querySelector(".nv-path").style.d=`path("${caminhoMenu(w,cx)}")`;
  const b=m.querySelector(".nv-bola");b.style.left=cx+"px";const ico=b.querySelector(".nv-ico");
  if(b.dataset.k!==ABAS[i][0]){b.dataset.k=ABAS[i][0];ico.innerHTML=svgI(ABAS[i][1],25);b.classList.remove("pula");void b.offsetWidth;b.classList.add("pula")}
