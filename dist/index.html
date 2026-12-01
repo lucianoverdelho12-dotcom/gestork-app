@@ -342,7 +342,7 @@ const faltando=()=>EST.filter(e=>e.q<e.min).length;
 const TELAS={
 inicio:()=>{const ult=recentes().slice(0,6);const esp=ORC.filter(o=>o.st=="Enviado");return `
  <div><h2>${(h=>h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")(new Date().getHours())}${NOME?", "+esc(NOME.split(" ")[0]):""}</h2><div class="sub">${(d=>d.charAt(0).toUpperCase()+d.slice(1))(new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}))}</div>
- ${est.notif.estoque&&faltando()?`<div class="alerta"><i></i>${faltando()} itens precisam de reposição</div>`:""}</div>
+ ${est.notif.estoque&&faltando()?`<div class="alerta"><i></i>${faltando()} ${faltando()==1?"item precisa":"itens precisam"} de reposição</div>`:""}</div>
 <div class="heroi"><div class="shine"></div><div class="h-rot">Saldo do mês</div><div class="h-num">${R(saldo())}</div>
  <div class="h-acoes"><button onclick="novaOS()">${svgI("plus",16)} Nova OS</button><button class="sec" onclick="novoORC()">${svgI("orc",16)} Orçamento</button></div></div>
  <div class="grade">
@@ -411,7 +411,7 @@ function hojeDia(){return new Date().getDate()}
 function statusConta(c){if(c.pago==mesAtual())return ["Paga","fim"];const d=c.dia-hojeDia();if(d<0)return ["Atrasada","urg"];if(d<=3)return [d==0?"Vence hoje":"Vence em "+d+" dia(s)","and"];return ["Dia "+c.dia,""]}
 function entradasMes(w){return LANC.filter(l=>(l.w||"emp")==w&&l.t=="e").reduce((a,l)=>a+l.v,0)}
 function telaFin(){const a=est.abaFin||"resumo",W=est.cart||"emp";
- const abas=W=="emp"?[["resumo","Resumo"],["contas","Contas"],["metas","Metas"],["fiados","Fiados"]]:[["resumo","Resumo"],["contas","Contas"],["metas","Metas"],["limites","Limites"]];
+ const abas=W=="emp"?[["resumo","Resumo"],["contas","Contas"],["notas","Notas"],["metas","Metas"],["fiados","Fiados"]]:[["resumo","Resumo"],["contas","Contas"],["metas","Metas"],["limites","Limites"]];
  const ab=abas.some(x=>x[0]==a)?a:"resumo";
  const alerta=CONTAS.filter(c=>c.w==W&&c.pago!=mesAtual()&&c.dia-hojeDia()<=3);
  return `<h2>Finanças</h2>
@@ -420,7 +420,7 @@ function telaFin(){const a=est.abaFin||"resumo",W=est.cart||"emp";
   <button class="voltar" style="margin-top:5px;font-size:12px" onclick="formVoz(false)">ou digite / lance manual ›</button></div></div>
  ${alerta.length?`<div class="card perigo" onclick="est.abaFin='contas';render()" style="cursor:pointer"><div class="it-nome ruim">⚠ ${alerta.length} conta(s) vencendo ou atrasada(s)</div><div class="sub">${alerta.map(c=>esc(c.nome)).join(", ")}</div></div>`:""}
  <div class="abas">${abas.map(([k,t])=>`<button class="${ab==k?"on":""}" onclick="est.abaFin='${k}';render()">${t}</button>`).join("")}</div>
- ${ab=="resumo"?resumoFin()+podeTirar(W):ab=="contas"?telaContas(W):ab=="metas"?telaMetas(W):ab=="limites"?telaLimites():telaFiados()}`}
+ ${ab=="resumo"?resumoFin()+podeTirar(W):ab=="contas"?telaContas(W):ab=="metas"?telaMetas(W):ab=="limites"?telaLimites():ab=="notas"?telaNotas():telaFiados()}`}
 function podeTirar(W){if(W!="emp")return "";const pend=CONTAS.filter(c=>c.w=="emp"&&c.pago!=mesAtual()).reduce((a,c)=>a+c.v,0),reserva=METAS.filter(m=>m.w=="emp").reduce((a,m)=>a+entradasMes("emp")*m.pct/100,0),livre=saldo("emp")-pend-reserva;
  return `<div class="card"><div class="rot">💡 Quanto dá para tirar este mês</div><div class="num ${livre>0?"ok":"ruim"}">${R(Math.max(0,livre))}</div>
  <div class="det"><span>Saldo da empresa</span><span class="mono">${R(saldo("emp"))}</span></div><div class="det"><span>Contas fixas ainda a pagar</span><span class="mono ruim">− ${R(pend)}</span></div><div class="det"><span>Guardar para as metas</span><span class="mono ruim">− ${R(reserva)}</span></div>
@@ -475,8 +475,8 @@ function n2(v){return parseFloat(String(v||"0").replace(/\./g,"").replace(",",".
 let SUPA={url:"https://slnywwnerfplwilxitgv.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNsbnl3d25lcmZwbHdpbHhpdGd2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI2Mzk0ODQsImV4cCI6MjA5ODIxNTQ4NH0.gF3yoUc4dDZXogrUgORjwWwKnmkSv_ygjFwK3GjFYSw"};try{const c=JSON.parse(localStorage.getItem("gestork_nuvem")||"null");if(c)SUPA=c}catch(e){}
 const temNuvem=()=>SUPA.url&&SUPA.key;
 const textoDe=h=>(h||"").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").trim();
-const COLECOES=()=>({os:OS,orc:ORC,estoque:EST,lanc:LANC,contas:CONTAS,metas:METAS,limites:LIMITES,fiados:FIADOS,mecs:typeof MECS!="undefined"?MECS:[],marca:MARCA,cont:{numOS,numORC}});
-function aplicar(k,v){const arr={os:OS,orc:ORC,estoque:EST,lanc:LANC,fiados:FIADOS};if(arr[k])arr[k].splice(0,arr[k].length,...v);else if(k=="contas")CONTAS=v;else if(k=="metas")METAS=v;else if(k=="limites")LIMITES=v;else if(k=="mecs")MECS=v;else if(k=="marca")MARCA=v;else if(k=="cont"){numOS=v.numOS;numORC=v.numORC}}
+const COLECOES=()=>({notas:NOTAS,nfcfg:NFCFG,os:OS,orc:ORC,estoque:EST,lanc:LANC,contas:CONTAS,metas:METAS,limites:LIMITES,fiados:FIADOS,mecs:typeof MECS!="undefined"?MECS:[],marca:MARCA,cont:{numOS,numORC}});
+function aplicar(k,v){if(k=="notas"){NOTAS.splice(0,NOTAS.length,...v);return}if(k=="nfcfg"){NFCFG=v;return}const arr={os:OS,orc:ORC,estoque:EST,lanc:LANC,fiados:FIADOS};if(arr[k])arr[k].splice(0,arr[k].length,...v);else if(k=="contas")CONTAS=v;else if(k=="metas")METAS=v;else if(k=="limites")LIMITES=v;else if(k=="mecs")MECS=v;else if(k=="marca")MARCA=v;else if(k=="cont"){numOS=v.numOS;numORC=v.numORC}}
 let _assin={};
 function guardarLocal(){const C=COLECOES(),mud=[];for(const k in C){const j=JSON.stringify(C[k]);if(_assin[k]!==j){_assin[k]=j;mud.push(k);try{localStorage.setItem("gk2_"+k,j)}catch(e){}}}return mud}
 function carregarLocal(){const C=COLECOES();for(const k in C){try{const v=JSON.parse(localStorage.getItem("gk2_"+k)||"null");if(v!=null)aplicar(k,v)}catch(e){}}}
@@ -665,7 +665,7 @@ function editorORC(){const o=est.orcEd,t=totORC(o);return `
   <div class="campo"><label>Observações</label><textarea rows="4" oninput="est.orcEd.obs=this.value" placeholder="Forma de pagamento, prazo, o que está incluso…">${esc(o.obs)}</textarea></div>
  </div>
  <button class="btn" onclick="salvarORC()">Salvar e fechar</button>
- <div class="acoes"><button class="btn sec" onclick="verFolha(folhaORC(est.orcEd),'Orçamento nº ${o.n}')">📄 Ver a folha / PDF</button><button class="btn sec" onclick="toast('Enviando PDF pelo WhatsApp')">WhatsApp</button></div>
+ <div class="acoes"><button class="btn sec" onclick="verFolha(folhaORC(est.orcEd),'Orçamento nº ${o.n}')">📄 Ver a folha / PDF</button><button class="btn sec" onclick="notaDoOrc()">🧾 Emitir nota</button><button class="btn sec" onclick="toast('Enviando PDF pelo WhatsApp')">WhatsApp</button></div>
  ${o.st=="Aprovado"?`<button class="btn sec" onclick="orcParaOS()">🔧 Gerar ordem de serviço</button>`:""}`}
 function linhaItem(i,k){return `<div class="linha-item">
  <div style="display:flex;gap:6px;align-items:center"><span class="it-n">${k+1}</span><input class="it-desc" list="catalogo" value="${esc(i.d)}" placeholder="Descrição da peça ou serviço" oninput="itemDesc(${k},this.value)"><button class="ic-btn" style="width:32px;height:32px" onclick="apagarItem(${k})">✕</button></div>
@@ -815,9 +815,52 @@ const dist=(a,b)=>{let n=0;for(let i=0;i<a.length;i++)if(a[i]!=b[i])n++;return n
 function porFoto(){abrir(cab("Reconhecer por foto")+`<div class="sub">Para produtos sem código de barras. Tire a foto parecida com a do cadastro (mesmo ângulo e fundo).</div>
  <input type="file" id="arqRec" accept="image/*" capture="environment" hidden onchange="reconhecer(this)">
  <button class="btn" onclick="arqRec.click()">📷 Tirar foto do produto</button><div id="recRes"></div>`)}
-function reconhecer(inp){const f=inp.files[0];inp.value="";if(!f)return;encolher(f).then(hashImg).then(h=>{
- const c=EST.filter(e=>e.hash).map(e=>({e,s:Math.round((1-dist(h,e.hash)/256)*100)})).sort((a,b)=>b.s-a.s).slice(0,3);
- document.getElementById("recRes").innerHTML=c.length?`<h3>É algum destes?</h3>${c.map(({e,s})=>`<div class="item" onclick="movimentar(${e.id},'s')">${fotoMini(e)}<div style="flex:1"><div class="it-nome">${esc(e.nome)}</div><div class="it-meta">${s}% parecido · estoque ${e.q}</div></div></div>`).join("")}<div class="dica">Não é nenhum? Cadastre a foto no produto para ele ser reconhecido.</div>`:'<div class="sub">Nenhum produto tem foto cadastrada ainda. Abra um produto e adicione a foto.</div>'})}
+let _fotoRec="",_hashRec="";
+/* ---------- NOTA FISCAL ---------- */
+const NOTAS=[];let NFCFG={onde:"",link:""};
+const EMISSORES={nacional:{nome:"Emissor Nacional (NFS-e)",desc:"Gov.br — obrigatório para MEI prestar serviço",url:"https://www.nfse.gov.br/EmissorNacional"},
+ prefeitura:{nome:"Portal da minha prefeitura",desc:"Se sua cidade usa sistema próprio",url:""},
+ sefaz:{nome:"NF-e de produto (SEFAZ-SP)",desc:"Venda de peças — emissor gratuito/contador",url:"https://portal.fazenda.sp.gov.br/servicos/nfe"},
+ outro:{nome:"Outro sistema (contador, emissor pago)",desc:"Cole o link que você usa",url:""}};
+function telaNotas(){const tot=NOTAS.reduce((a,n)=>a+(+n.valor||0),0);return `<button class="btn" onclick="novaNota()">🧾 Emitir nota fiscal</button>
+ <div class="grade"><div class="card"><div class="rot">Notas emitidas</div><div class="num">${NOTAS.length}</div></div><div class="card"><div class="rot">Valor em notas</div><div class="num" style="font-size:18px">${R(tot)}</div></div></div>
+ ${NFCFG.onde?`<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="rot">Onde você emite</div><div class="it-nome">${esc(EMISSORES[NFCFG.onde].nome)}</div></div><button class="mini-btn" onclick="escolherEmissor()">Trocar</button></div>`:""}
+ <h3>Histórico</h3>${NOTAS.map(n=>`<div class="item"><div class="ic">🧾</div><div style="flex:1;min-width:0"><div class="it-nome">${esc(n.cli)}</div><div class="it-meta">Nº ${esc(n.num||"—")} · ${esc(n.data)}${n.ref?" · "+esc(n.ref):""}</div></div><div class="dir mono" style="font-weight:700">${R(n.valor)}</div></div>`).join("")||'<div class="vazio">Nenhuma nota registrada ainda.</div>'}`}
+let _nf=null;
+function novaNota(dados){_nf=Object.assign({cli:"",doc:"",desc:"",valor:0,ref:""},dados||{});if(!NFCFG.onde)return escolherEmissor(true);formNota()}
+function escolherEmissor(seguir){abrir(cab("Onde você emite a nota?")+`<div class="sub">Escolha uma vez. Depois o app já abre direto.</div>
+ ${Object.entries(EMISSORES).map(([k,e])=>`<div class="item" onclick="definirEmissor('${k}',${!!seguir})"><div class="ic">🧾</div><div style="flex:1"><div class="it-nome">${e.nome}</div><div class="it-meta">${e.desc}</div></div></div>`).join("")}`)}
+function definirEmissor(k,seguir){NFCFG={onde:k,link:EMISSORES[k].url||NFCFG.link||""};if(!EMISSORES[k].url){abrir(cab("Link do seu emissor")+`<div class="campo"><label>ENDEREÇO DO SITE</label><input id="nfL" placeholder="https://…" value="${esc(NFCFG.link||"")}"></div><button class="btn" onclick="NFCFG.link=nfL.value.trim();render();${seguir?"formNota()":"fechar()"}">Salvar</button>`);return}render();seguir?formNota():fechar()}
+function formNota(){const n=_nf;abrir(cab("Dados da nota")+`<div class="sub">O app guarda os dados e abre o emissor. Lá é só copiar e colar.</div>
+ <div class="campo"><label>CLIENTE (TOMADOR)</label><input value="${esc(n.cli)}" oninput="_nf.cli=this.value"></div>
+ <div class="campo"><label>CPF / CNPJ DO CLIENTE</label><input value="${esc(n.doc)}" inputmode="numeric" oninput="_nf.doc=this.value"></div>
+ <div class="campo"><label>DESCRIÇÃO DO SERVIÇO / PRODUTO</label><textarea rows="3" oninput="_nf.desc=this.value">${esc(n.desc)}</textarea></div>
+ <div class="campo"><label>VALOR</label><input class="mono" inputmode="decimal" value="${vR(n.valor)}" placeholder="0,00" oninput="_nf.valor=n2(this.value)"></div>
+ <button class="btn" onclick="abrirEmissor()">Abrir ${esc(EMISSORES[NFCFG.onde].nome)} ↗</button>`)}
+function copiar(t){(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast("Copiado")).catch(()=>toast("Segure no texto para copiar"))}
+function abrirEmissor(){const n=_nf;if(!n.cli.trim()||!n.valor)return toast("Preencha cliente e valor");const url=NFCFG.link||EMISSORES[NFCFG.onde].url;if(url)window.open(url,"_blank");
+ const campo=(l,v)=>`<div class="item" style="cursor:default"><div style="flex:1;min-width:0"><div class="rot">${l}</div><div class="it-nome" style="white-space:pre-wrap">${esc(v||"—")}</div></div><button class="mini-btn" onclick="copiar(${esc(JSON.stringify(String(v||"")))})">Copiar</button></div>`;
+ abrir(cab("Emitindo a nota")+`<div class="sub">O emissor abriu em outra aba. Copie cada dado e cole lá. Quando terminar, volte aqui e registre o número.</div>
+ ${campo("Cliente",n.cli)}${campo("CPF/CNPJ",n.doc)}${campo("Descrição",n.desc)}${campo("Valor",vR(n.valor))}
+ ${url?`<button class="btn sec" onclick="window.open('${esc(url)}','_blank')">Abrir o emissor de novo ↗</button>`:""}
+ <div class="campo"><label>NÚMERO DA NOTA EMITIDA</label><input id="nfN" class="mono" placeholder="Ex.: 123"></div>
+ <button class="btn" onclick="registrarNota()">✓ Registrar nota emitida</button>`)}
+function registrarNota(){const n=_nf;NOTAS.unshift({id:Date.now(),num:nfN.value.trim(),cli:n.cli,doc:n.doc,desc:n.desc,valor:n.valor,ref:n.ref,data:new Date().toLocaleDateString("pt-BR")});fechar();est.tela="financas";est.cart="emp";est.abaFin="notas";est.orcEd=null;render();toast("Nota registrada")}
+function notaDoOrc(){const o=est.orcEd;const t=totORC(o);auto(true);novaNota({cli:o.cli,doc:o.doc,desc:o.itens.map(i=>i.q+" "+i.u+" "+i.d).join("\n"),valor:t.total,ref:"Orç. "+o.n})}
+function reconhecer(inp){const f=inp.files[0];inp.value="";if(!f)return;const box=document.getElementById("recRes");box.innerHTML='<div class="vazio">Analisando a foto…</div>';
+ encolher(f).then(src=>{_fotoRec=src;return hashImg(src)}).then(h=>{_hashRec=h;
+  const c=EST.filter(e=>e.hash).map(e=>({e,s:Math.round((1-dist(h,e.hash)/256)*100)})).filter(x=>x.s>=55).sort((a,b)=>b.s-a.s).slice(0,3);
+  box.innerHTML=`<img src="${_fotoRec}" style="width:100%;max-height:180px;object-fit:cover;border-radius:16px">`+
+   (c.length?`<h3>É algum destes?</h3>${c.map(({e,s})=>`<div class="item" onclick="movimentar(${e.id},'s')">${fotoMini(e)}<div style="flex:1"><div class="it-nome">${esc(e.nome)}</div><div class="it-meta">${s}% parecido · estoque ${e.q}</div></div><span class="tag and">Usar</span></div>`).join("")}`:`<div class="sub" style="text-align:center;margin:6px 0">Não encontrei nenhum produto parecido no estoque.</div>`)+
+   `<div class="sub" style="text-align:center;font-weight:700;color:var(--tinta)">${c.length?"Não é nenhum desses?":"O que você quer fazer?"}</div>
+   <button class="btn" onclick="cadastrarComFoto()">+ Cadastrar produto novo com esta foto</button>
+   <button class="btn sec" onclick="escolherProdutoFoto()">Colocar esta foto num produto que já existe</button>
+   <button class="btn sec" onclick="arqRec.click()">📷 Tirar outra foto</button>`
+ }).catch(()=>{box.innerHTML='<div class="vazio">Não consegui ler essa foto. Tente de novo.</div>'})}
+function cadastrarComFoto(){fechar();novoProd();est.prodEd.foto=_fotoRec;est.prodEd.hash=_hashRec;render();toast("Foto adicionada. Agora dê um nome ao produto")}
+function escolherProdutoFoto(){abrir(cab("Qual produto é este?")+`<div class="sub">A foto fica salva nele e da próxima vez ele é reconhecido.</div><input id="pfB" placeholder="🔍 Buscar produto" oninput="listaPF()"><div id="pfL" style="display:flex;flex-direction:column;gap:8px"></div>`);listaPF()}
+function listaPF(){const q=(document.getElementById("pfB")?.value||"").toLowerCase();document.getElementById("pfL").innerHTML=EST.filter(e=>(e.nome+e.cod).toLowerCase().includes(q)).map(e=>`<div class="item" onclick="fotoNoProd(${e.id})">${fotoMini(e)}<div style="flex:1"><div class="it-nome">${esc(e.nome)}</div><div class="it-meta">${esc(e.cod||"")}</div></div></div>`).join("")||'<div class="vazio">Nenhum produto cadastrado.</div>'}
+function fotoNoProd(id){const e=EST.find(x=>x.id==id);e.foto=_fotoRec;e.hash=_hashRec;guardarEst();fechar();render();toast("Foto salva em "+e.nome);setTimeout(()=>movimentar(id,'s'),300)}
 
 /* ---------- ESCOLHER / CRIAR PRODUTO ---------- */
 let _pk="orc";
