@@ -270,6 +270,22 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 .fundo-folha .folha{border-radius:26px 26px 0 0}
 .mic{border-radius:18px!important}
 @media (prefers-reduced-motion:reduce){main>*,#listaServ>*,.lista>*,.shine::after{animation:none!important}}
+/* ===== barra D: recorte + bola com anel ===== */
+.menu{position:relative!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;margin:0!important;padding:0!important;height:96px;display:block!important;flex:none}
+.nv-svg{position:absolute;left:0;bottom:0;height:110px;filter:drop-shadow(0 -4px 14px rgba(0,0,0,.18))}
+.nv-path{fill:var(--nav,#1c1917);transition:d .45s cubic-bezier(.2,.9,.2,1)}
+.nv-bola{position:absolute;bottom:44px;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--acao);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(234,106,18,.45);outline:3px solid color-mix(in srgb,var(--acao) 40%,transparent);outline-offset:4px;transition:left .45s cubic-bezier(.2,.9,.2,1);animation:anelM 2.4s 1s infinite;z-index:2}
+.nv-ico{display:grid;place-items:center}
+.nv-bola.pula .nv-ico{animation:pulaM .55s cubic-bezier(.2,.9,.2,1)}
+@keyframes pulaM{0%{transform:translateY(16px) scale(.5);opacity:0}65%{transform:translateY(-4px) scale(1.08);opacity:1}100%{transform:none}}
+@keyframes anelM{0%,100%{outline-offset:3px;outline-color:color-mix(in srgb,var(--acao) 45%,transparent)}50%{outline-offset:9px;outline-color:transparent}}
+.nv-itens{position:absolute;left:30px;right:30px;bottom:max(10px,env(safe-area-inset-bottom));height:56px;display:flex;z-index:1}
+.nv-itens button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;color:#a8a29e;font:700 10.5px Nunito,sans-serif;cursor:pointer;padding:0 0 2px}
+.nv-itens button div{display:grid;place-items:center;transition:opacity .2s,transform .2s}
+.nv-itens button.on{color:#fff;font-weight:800}
+.nv-itens button.on div{opacity:0!important;transform:translateY(8px)}
+@media (min-width:900px){.menu{height:auto}.nv-svg,.nv-bola{display:none}.nv-itens{position:static;flex-direction:column;height:auto;gap:4px;background:var(--nav,#1c1917);border-radius:22px;padding:10px;margin:12px}.nv-itens button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:14px;border-radius:14px}.nv-itens button.on{background:var(--acao)}.nv-itens button.on div{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nv-path,.nv-bola{transition:none;animation:none}.nv-bola.pula .nv-ico{animation:none}}
 </style>
 </head>
 <body>
@@ -1012,10 +1028,20 @@ function barrinha(){const l=document.getElementById("lista6"),p=document.getElem
  p.parentElement.style.visibility=prop>=1?"hidden":"visible"}
 const SVGI={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',os:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',orc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/>',est:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',fin:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/>',plus:'<path d="M12 5v14M5 12h14"/>',alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',van:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/>'};
 const svgI=(n,s=21)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVGI[n]}</svg>`;
+const ABAS=[["inicio","home","Início"],["os","os","OS"],["orc","orc","Orçam."],["estoque","est","Estoque"],["financas","fin","Finanças"]];
+function caminhoMenu(w,cx){const t=26,d=42,r=8,H=110;return `M0 ${t+r} Q0 ${t} ${r} ${t} H${cx-48} Q${cx-32} ${t} ${cx-29} ${t+13} Q${cx-20} ${t+d} ${cx} ${t+d} Q${cx+20} ${t+d} ${cx+29} ${t+13} Q${cx+32} ${t} ${cx+48} ${t} H${w-r} Q${w} ${t} ${w} ${t+r} V${H} H0Z`}
+function desenharMenu(){const m=document.getElementById("menu");let i=ABAS.findIndex(a=>a[0]==est.tela);if(i<0)i=0;
+ if(!m.querySelector(".nv-svg")){m.innerHTML=`<svg class="nv-svg" aria-hidden="true"><path class="nv-path"/></svg><span class="nv-bola"><span class="nv-ico"></span></span><div class="nv-itens">${ABAS.map(([k,ic,n])=>`<button data-k="${k}" onclick="ir('${k}')"><div>${svgI(ic)}</div><span>${n}</span></button>`).join("")}</div>`}
+ const w=m.clientWidth||360,pad=30,iw=(w-pad*2)/ABAS.length,cx=Math.round(pad+iw*(i+.5));
+ const svg=m.querySelector(".nv-svg");svg.setAttribute("viewBox",`0 0 ${w} 110`);svg.setAttribute("width",w);
+ m.querySelector(".nv-path").style.d=`path("${caminhoMenu(w,cx)}")`;
+ const b=m.querySelector(".nv-bola");b.style.left=cx+"px";const ico=b.querySelector(".nv-ico");
+ if(b.dataset.k!==ABAS[i][0]){b.dataset.k=ABAS[i][0];ico.innerHTML=svgI(ABAS[i][1],25);b.classList.remove("pula");void b.offsetWidth;b.classList.add("pula")}
+ m.querySelectorAll(".nv-itens button").forEach((x,j)=>x.classList.toggle("on",j==i))}
+window.addEventListener("resize",()=>desenharMenu());
 function render(){
  const t=document.getElementById("tela"),y=t.scrollTop,manter=(est.osEd||est.orcEd)&&render.ult==est.tela+(est.osEd?.id||est.orcEd?.n);t.innerHTML=TELAS[est.tela]();t.scrollTop=manter?y:0;render.ult=est.tela+(est.osEd?.id||est.orcEd?.n);
- document.getElementById("menu").innerHTML=[["inicio","home","Início"],["os","os","OS"],["orc","orc","Orçam."],["estoque","est","Estoque"],["financas","fin","Finanças"]]
-  .map(([k,i,n])=>`<button class="${est.tela==k?"on":""}" onclick="ir('${k}')"><div>${svgI(i)}</div>${n}</button>`).join("");
+ desenharMenu();
  {const b=document.getElementById("badge"),n=faltando();b.textContent=n;b.style.display=est.notif.geral&&n?"":"none"}
  const l=document.getElementById("lista6");if(l){l.onscroll=barrinha;requestAnimationFrame(barrinha)}
  sincronizar();desenharAvatar()}
