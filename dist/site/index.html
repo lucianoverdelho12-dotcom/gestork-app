@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestork | Sistema de Gestão para Oficina: OS, Orçamento, Estoque e Finanças</title>
+<meta name="description" content="Gestork é o app de gestão para oficina mecânica e de refrigeração: ordem de serviço com fotos, orçamento em PDF com sua marca, estoque com código de barras, finanças por voz e nota fiscal guiada. Funciona no celular Android e no computador.">
+<meta name="keywords" content="sistema para oficina, app de ordem de serviço, ordem de serviço oficina mecânica, orçamento em pdf, controle de estoque oficina, gestão de oficina, oficina de refrigeração, software para oficina, gestork">
+<meta name="author" content="Gestork">
+<meta name="theme-color" content="#1c1917">
+<link rel="canonical" href="https://gestork.netlify.app/site/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gestork.netlify.app/site/">
+<meta property="og:site_name" content="Gestork">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Gestork | O sistema completo da sua oficina no celular">
+<meta property="og:description" content="Ordem de serviço, orçamento em PDF, estoque com código de barras e finanças por voz. Tudo num app só, no Android e no computador.">
+<meta property="og:image" content="https://gestork.netlify.app/site/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gestork | O sistema completo da sua oficina">
+<meta name="twitter:description" content="OS, orçamento, estoque e finanças num app só.">
+<meta name="twitter:image" content="https://gestork.netlify.app/site/img/og.jpg">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png">
+<link rel="apple-touch-icon" href="/icone-192.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","@id":"https://gestork.netlify.app/site/#app","name":"Gestork","url":"https://gestork.netlify.app/site/","operatingSystem":"Android, Windows, macOS, Web","applicationCategory":"BusinessApplication","applicationSubCategory":"Gestão de oficina","inLanguage":"pt-BR","image":"https://gestork.netlify.app/site/img/og.jpg","description":"App de gestão para oficina mecânica e de refrigeração: ordem de serviço, orçamento em PDF, estoque com código de barras, finanças e nota fiscal.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL","availability":"https://schema.org/InStock"},"featureList":["Ordem de serviço com texto rico, fotos e arquivos","Histórico de visitas com data e mecânico","Orçamento em PDF com logo da oficina","Estoque com leitor de código de barras e reconhecimento por foto","Alerta de peças em falta","Finanças por voz, empresa e pessoal separados","Contas fixas, metas e limites de gasto","Controle de fiados","Nota fiscal guiada","Salvamento automático na nuvem","Funciona no Android e no computador"],"publisher":{"@type":"Organization","name":"Gestork","logo":"https://gestork.netlify.app/icone-512.png"}},
+{"@type":"Organization","name":"Gestork","url":"https://gestork.netlify.app/site/","logo":"https://gestork.netlify.app/icone-512.png"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"O Gestork funciona no celular?","acceptedAnswer":{"@type":"Answer","text":"Sim. Tem aplicativo para Android (APK) e também abre no navegador de qualquer celular."}},
+{"@type":"Question","name":"Dá para usar no computador?","acceptedAnswer":{"@type":"Answer","text":"Sim. A versão de computador tem layout próprio e pode ser instalada como aplicativo pelo Chrome ou Edge."}},
+{"@type":"Question","name":"Meus dados ficam salvos se eu trocar de celular?","acceptedAnswer":{"@type":"Answer","text":"Ficam. Tudo é salvo automaticamente na nuvem, na sua conta. É só entrar com seu e-mail em outro aparelho."}},
+{"@type":"Question","name":"Serve para oficina de refrigeração?","acceptedAnswer":{"@type":"Answer","text":"Serve. O Gestork nasceu dentro de uma oficina de refrigeração de transporte e atende qualquer oficina mecânica ou de serviços."}}]}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ea6a12;--o2:#ff9a4d;--dk:#1c1917;--dk2:#292524;--bg:#fffaf5;--ink:#1c1917;--mut:#78716c;--line:#f1e7dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+/* topo */
+.nav{position:sticky;top:0;z-index:50;background:rgba(28,25,23,.92);backdrop-filter:blur(12px);color:#fff}
+.nav .w{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px}
+.brand img{width:36px;height:36px;border-radius:10px}
+.nav nav{display:flex;gap:4px;flex:1}
+.nav nav a{padding:9px 14px;border-radius:12px;font-weight:800;font-size:14.5px;color:#d6d3d1}
+.nav nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:14px;padding:14px 22px;font:900 15.5px Nunito,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-o{background:var(--o);color:#fff;box-shadow:0 10px 26px rgba(234,106,18,.35)}
+.btn-g{background:rgba(255,255,255,.1);color:#fff}
+.btn-l{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.nav .btn{padding:10px 18px;font-size:14px}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(234,106,18,.35),transparent 60%),var(--dk);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(234,106,18,.15);color:var(--o2);border:1px solid rgba(234,106,18,.35);padding:7px 14px;border-radius:999px;font-weight:800;font-size:13px}
+h1{font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-.035em;margin:18px 0 18px;font-weight:900}
+h1 em{font-style:normal;color:var(--o)}
+.hero p.lead{font-size:19px;color:#d6d3d1;max-width:540px;margin:0 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.mini{display:flex;gap:22px;margin-top:30px;color:#a8a29e;font-weight:700;font-size:14px;flex-wrap:wrap}
+.mini b{color:#fff}
+.phones{position:relative;height:560px}
+.ph{position:absolute;width:250px;border-radius:36px;border:8px solid #0c0a09;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;background:#fff}
+.ph.a{left:6%;top:30px;transform:rotate(-6deg);animation:fl 7s ease-in-out infinite}
+.ph.b{right:4%;top:0;z-index:2;width:270px;animation:fl 7s ease-in-out -3.5s infinite}
+@keyframes fl{50%{translate:0 -12px}}
+/* seções */
+section{padding:90px 0}
+.sec-h{text-align:center;max-width:720px;margin:0 auto 50px}
+.kick{color:var(--o);font-weight:900;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px;font-weight:900}
+.sec-h p{color:var(--mut);font-size:17.5px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 8px 24px rgba(120,80,40,.05);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(120,80,40,.1)}
+.ico{width:50px;height:50px;border-radius:16px;background:#ffedd5;color:var(--o);display:grid;place-items:center;margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:19px;font-weight:900}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;font-weight:700}
+.card li:before{content:"✓ ";color:var(--o);font-weight:900}
+/* destaque alternado */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:90px}
+.row:last-child{margin-bottom:0}
+.row.inv .txt{order:2}
+.row .shot{display:flex;justify-content:center}
+.row .shot .ph{position:relative;transform:none;animation:none;width:290px}
+.row h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;line-height:1.15;margin:8px 0 14px;font-weight:900}
+.row p{color:var(--mut);font-size:17px;margin:0 0 16px}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.chk li{display:flex;gap:10px;font-weight:700}
+.chk li:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--o) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat}
+/* desktop */
+.dark{background:var(--dk);color:#fff}
+.dark .sec-h p{color:#a8a29e}
+.desk{border-radius:20px;border:1px solid #3a3532;box-shadow:0 40px 100px rgba(0,0,0,.5);overflow:hidden;max-width:1000px;margin:0 auto}
+.desk .bar{background:#0c0a09;height:34px;display:flex;gap:7px;align-items:center;padding:0 14px}
+.desk .bar i{width:11px;height:11px;border-radius:50%;background:#44403c}
+/* números */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.num{text-align:center;padding:22px;border-radius:20px;background:rgba(255,255,255,.05)}
+.num b{display:block;font-size:34px;color:var(--o);font-weight:900}
+.num span{color:#a8a29e;font-weight:700;font-size:14px}
+/* download */
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+.dlc{background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px;text-align:center;box-shadow:0 12px 30px rgba(120,80,40,.07)}
+.dlc .ico{margin:0 auto 16px;width:64px;height:64px;border-radius:20px}
+.dlc h3{margin:0 0 6px;font-size:22px;font-weight:900}
+.dlc p{color:var(--mut);margin:0 0 22px;font-size:15px}
+.dlc small{display:block;margin-top:14px;color:var(--mut);font-size:13px}
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+summary{cursor:pointer;font-weight:900;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:"+";color:var(--o);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin:10px 0 0}
+/* cta final */
+.final{background:linear-gradient(135deg,var(--o),#c2410c);color:#fff;border-radius:30px;padding:56px 40px;text-align:center}
+.final h2{margin-top:0}.final p{font-size:18px;opacity:.92;margin:0 0 26px}
+.final .btn{background:#fff;color:var(--o)}
+footer{background:var(--dk);color:#a8a29e;padding:50px 0 30px;margin-top:90px;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rev.on{opacity:1;transform:none}
+@media (max-width:900px){
+ .nav nav{display:none}
+ .hero .w,.row,.dl{grid-template-columns:1fr}
+ .row.inv .txt{order:0}
+ .phones{height:470px}.ph{width:210px}.ph.b{width:225px}
+ .grid{grid-template-columns:1fr}
+ .nums{grid-template-columns:repeat(2,1fr)}
+ section{padding:64px 0}
+ .row{gap:30px;margin-bottom:64px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="w">
+ <a class="brand" href="#"><img src="/icone-192.png" alt="Logo Gestork" width="36" height="36">gestork</a>
+ <nav aria-label="Seções"><a href="#funcoes">Funções</a><a href="#os">Ordem de serviço</a><a href="#computador">Computador</a><a href="#baixar">Baixar</a><a href="#duvidas">Dúvidas</a></nav>
+ <a class="btn btn-o" href="#baixar">Baixar grátis</a>
+</div></header>
+
+<main>
+<section class="hero" style="padding:0"><div class="w">
+ <div>
+  <span class="tag">🔧 Feito dentro de uma oficina de verdade</span>
+  <h1>Sua oficina inteira <em>no bolso</em>, sem papel e sem planilha.</h1>
+  <p class="lead">Ordem de serviço com fotos, orçamento em PDF com a sua marca, estoque com código de barras e finanças por voz. Tudo num app só, no celular e no computador.</p>
+  <div class="ctas"><a class="btn btn-o" href="/download/gestork.apk" download>
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.87-.5l-1.87 3.23a11.5 11.5 0 0 0-9.4 0L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5m10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5"/></svg>Baixar para Android</a>
+   <a class="btn btn-g" href="#baixar">💻 Usar no computador</a></div>
+  <div class="mini"><span><b>Grátis</b> para começar</span><span><b>Salva sozinho</b> na nuvem</span><span><b>Sem</b> cartão de crédito</span></div>
+ </div>
+ <div class="phones" aria-hidden="true">
+  <div class="ph a"><img src="img/oseditor.webp" alt="" width="390" height="844"></div>
+  <div class="ph b"><img src="img/main.webp" alt="" width="390" height="844"></div>
+ </div>
+</div></section>
+
+<section id="funcoes"><div class="w">
+ <div class="sec-h rev"><div class="kick">Tudo num lugar só</div><h2>O que o Gestork faz pela sua oficina</h2><p>Cada função foi pensada para quem está com a mão suja de graxa e não tem tempo de ficar digitando.</p></div>
+ <div class="grid">
+  <article class="card rev"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Ordem de serviço</h3><p>Título, placa e número da OS, com o histórico completo de cada veículo.</p><ul><li>Data e mecânico em um toque</li><li>Fotos e arquivos anexados</li><li>PDF pronto para enviar</li></ul></article>
+  <article class="card rev"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Orçamento com sua marca</h3><p>Monte o orçamento puxando peças do estoque e mande em PDF com a logo da oficina.</p><ul><li>Desconto em R$ ou %</li><li>Validade e garantia</li><li>Status: enviado, aprovado</li></ul></article>
+  <article class="card rev"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Estoque inteligente</h3><p>Leia o código de barras com a câmera ou leitor USB, ou tire uma foto da peça.</p><ul><li>Busca por código da peça</li><li>Aviso de peça em falta</li><li>Custo, venda e local</li></ul></article>
+  <article class="card rev"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Finanças por voz</h3><p>Fale "paguei 250 de gasolina" e pronto. Empresa e pessoal sempre separados.</p><ul><li>Contas fixas e pró-labore</li><li>Metas com prioridade</li><li>Limites de gasto</li></ul></article>
+  <article class="card rev"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>Nota fiscal guiada</h3><p>Escolha o emissor, preencha os dados e o Gestork te leva ao portal com tudo pronto para copiar.</p><ul><li>Gera a partir do orçamento</li><li>Guarda o número da nota</li></ul></article>
+  <article class="card rev"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.6A3.7 3.7 0 0 0 6.5 19z"/></svg></div><h3>Salva sozinho</h3><p>Tudo vai para a nuvem enquanto você digita. Trocou de celular? É só entrar na conta.</p><ul><li>Celular e computador juntos</li><li>Confirmação antes de apagar</li></ul></article>
+ </div>
+</div></section>
+
+<section id="os" style="padding-top:20px"><div class="w">
+ <div class="row rev"><div class="txt"><div class="kick">Ordem de serviço</div><h3>O histórico completo de cada veículo, do jeito que você já anota.</h3><p>Cada visita fica registrada com a data e o mecânico que fez. Na próxima vez que o caminhão voltar, você sabe exatamente o que foi trocado, a pressão que ficou e o gás que entrou.</p><ul class="chk"><li>Texto com negrito, listas e checklists</li><li>Fotos do serviço e arquivos anexados</li><li>PDF da OS para mandar ao cliente</li><li>Busca por placa, cliente ou número</li></ul></div><div class="shot"><div class="ph"><img src="img/oseditor.webp" alt="Tela de ordem de serviço do Gestork com histórico de visitas" width="390" height="844" loading="lazy"></div></div></div>
+ <div class="row inv rev"><div class="txt"><div class="kick">Orçamentos</div><h3>Orçamento bonito, com a sua logo, em menos de um minuto.</h3><p>Escolha as peças do estoque, coloque a mão de obra e mande o PDF pelo WhatsApp. Você acompanha o que está aguardando resposta e o que já foi fechado.</p><ul class="chk"><li>Logo da oficina como marca d'água</li><li>Catálogo de serviços e peças</li><li>Vira nota fiscal com um toque</li></ul></div><div class="shot"><div class="ph"><img src="img/orcamentos.webp" alt="Tela de orçamentos do Gestork" width="390" height="844" loading="lazy"></div></div></div>
+ <div class="row rev"><div class="txt"><div class="kick">Finanças</div><h3>Saiba quanto entrou, quanto saiu e para onde foi o dinheiro.</h3><p>Lance falando, sem procurar categoria. O Gestork pergunta se é da empresa ou pessoal e mostra o saldo do mês, as contas fixas e as metas.</p><ul class="chk"><li>Lançamento por voz</li><li>Empresa e pessoal separados</li><li>Contas fixas, metas, limites e fiados</li></ul></div><div class="shot"><div class="ph"><img src="img/financas.webp" alt="Tela de finanças do Gestork" width="390" height="844" loading="lazy"></div></div></div>
+</div></section>
+
+<section id="computador" class="dark"><div class="w">
+ <div class="sec-h rev"><div class="kick">Também no computador</div><h2>Tela grande para o balcão e o escritório</h2><p>A versão de computador tem layout próprio, com menu no topo e tudo sincronizado com o celular em tempo real.</p></div>
+ <div class="desk rev"><div class="bar"><i></i><i></i><i></i></div><img src="img/desktop.webp" alt="Gestork na versão de computador" width="1920" height="1140" loading="lazy"></div>
+ <div class="nums">
+  <div class="num rev"><b>5</b><span>módulos num app só</span></div>
+  <div class="num rev"><b>0</b><span>papel e planilha</span></div>
+  <div class="num rev"><b>24h</b><span>dados salvos na nuvem</span></div>
+  <div class="num rev"><b>2</b><span>telas: celular e PC</span></div>
+ </div>
+</div></section>
+
+<section id="baixar"><div class="w">
+ <div class="sec-h rev"><div class="kick">Baixar</div><h2>Comece agora, é grátis</h2><p>Crie sua conta com e-mail ou Google e use no celular e no computador com os mesmos dados.</p></div>
+ <div class="dl">
+  <div class="dlc rev"><div class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.87-.5l-1.87 3.23a11.5 11.5 0 0 0-9.4 0L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52M7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5m10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5"/></svg></div><h3>Android</h3><p>Baixe o aplicativo e instale no seu celular.</p><a class="btn btn-o" href="/download/gestork.apk" download>Baixar APK</a><small>Se o Android avisar, permita instalar de "fontes desconhecidas".</small></div>
+  <div class="dlc rev"><div class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Computador</h3><p>Windows, Mac ou Linux, direto pelo navegador.</p><button class="btn btn-o" id="instalar" type="button">Instalar no computador</button><small id="instTxt">No Chrome ou Edge, o Gestork vira um app na sua área de trabalho.</small></div>
+ </div>
+</div></section>
+
+<section id="duvidas" style="padding-top:20px"><div class="w">
+ <div class="sec-h rev"><div class="kick">Dúvidas</div><h2>Perguntas frequentes</h2></div>
+ <div class="faq">
+  <details class="rev"><summary>O Gestork funciona no celular?</summary><p>Sim. Tem aplicativo para Android (APK) e também abre no navegador de qualquer celular.</p></details>
+  <details class="rev"><summary>Dá para usar no computador?</summary><p>Sim. A versão de computador tem layout próprio e pode ser instalada como aplicativo pelo Chrome ou Edge.</p></details>
+  <details class="rev"><summary>Meus dados ficam salvos se eu trocar de celular?</summary><p>Ficam. Tudo é salvo automaticamente na nuvem, na sua conta. É só entrar com seu e-mail em outro aparelho.</p></details>
+  <details class="rev"><summary>Serve para oficina de refrigeração?</summary><p>Serve. O Gestork nasceu dentro de uma oficina de refrigeração de transporte e atende qualquer oficina mecânica ou de serviços.</p></details>
+  <details class="rev"><summary>Mais de uma pessoa pode usar?</summary><p>Sim. Basta entrar com a mesma conta em outro aparelho e marcar o mecânico em cada visita da OS.</p></details>
+ </div>
+ <div class="final rev" style="margin-top:70px"><h2>Chega de papel perdido na bancada.</h2><p>Organize sua oficina hoje e veja tudo na palma da mão.</p><a class="btn" href="/download/gestork.apk" download>Baixar o Gestork grátis</a></div>
+</div></section>
+</main>
+
+<footer><div class="w"><a class="brand" href="#" style="color:#fff"><img src="/icone-192.png" alt="" width="36" height="36">gestork</a><span>Sistema de gestão para oficinas · © 2026 Gestork</span><a href="/" style="color:#fff;font-weight:800">Entrar no sistema →</a></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+document.getElementById('instalar').onclick=async()=>{if(dp){dp.prompt();dp=null}else{location.href='/?instalar=1'}};
+</script>
+</body>
+</html>
