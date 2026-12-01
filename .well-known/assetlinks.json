@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.gestork.app",
+        "sha256_cert_fingerprints": ["6A:34:86:48:E2:0F:F3:8E:B3:6E:11:06:99:D8:A2:E7:D8:C7:25:CD:AD:AF:B7:BA:D7:EA:AC:E7:94:8A:3D:7B"]
+      }
+    }]
