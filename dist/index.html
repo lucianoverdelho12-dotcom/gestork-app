@@ -1035,6 +1035,7 @@ function trocarFoto(inp){const f=inp.files[0];inp.value="";if(!f)return;encolher
 function abrirConta(){const N=est.notif,ch=(k,t,d)=>`<div class="linha" onclick="est.notif.${k}=!est.notif.${k};salvar();abrirConta();render()"><span>${t}${d?`<div class="sub">${d}</div>`:""}</span><span class="chave ${N[k]?"on":""}"></span></div>`;
  abrir(cab("Minha conta")+`
  <div style="display:flex;gap:12px;align-items:center"><input type="file" id="arqAv" accept="image/*" hidden onchange="trocarFoto(this)"><div style="position:relative"><div class="eu" style="width:58px;height:58px;padding:0;overflow:hidden" onclick="arqAv.click()">${avatarHTML()}</div><span class="av-edit" onclick="arqAv.click()">📷</span></div><div><div style="flex:1"><input value="${esc(NOME)}" placeholder="Seu nome" style="font-weight:600;font-size:15px;padding:8px 10px" onchange="NOME=this.value.trim();try{localStorage.setItem('gestork_nome',NOME)}catch(e){};render()"><div class="sub" style="margin-top:4px">${esc(MARCA.nome)}</div></div></div></div>
+ <button class="btn sec" style="color:var(--critico);margin-top:12px;width:100%" onclick="sair()">Sair da conta</button>
  ${N.geral&&faltando()?`<h3>Avisos</h3>
  <div class="item" style="cursor:default"><div class="ic">📦</div><div><div class="it-nome">${faltando()} itens abaixo do mínimo</div><div class="it-meta">Estoque</div></div></div>`:""}
  <h3>Notificações</h3>
@@ -1051,7 +1052,7 @@ function abrirConta(){const N=est.notif,ch=(k,t,d)=>`<div class="linha" onclick=
   <div class="linha"><span>💳 Assinatura</span><span>Pro ›</span></div>
  </div>
  <div class="acoes">${FOTO?`<button class="btn sec" onclick="FOTO='';localStorage.removeItem('gestork_foto');desenharAvatar();abrirConta()">Usar bonequinho</button>`:""}<button class="btn sec" onclick="arqAv.click()">Trocar foto</button></div>
- <button class="btn sec" style="color:var(--critico)" onclick="sair()">Sair da conta</button>
+
  <h3>Aparência</h3>
  <div class="card" style="padding:2px 12px"><div class="linha" onclick="est.escuro=!est.escuro;tema();abrirConta()"><span>🌙 Tema escuro</span><span class="chave ${est.escuro?"on":""}"></span></div></div>
  <div class="paletas">${Object.entries(PALETAS).map(([k,p])=>`<button class="pal ${est.pal==k?"on":""}" onclick="est.pal='${k}';tema();abrirConta()"><div class="bol">${p.bol.map(c=>`<i style="background:${c}"></i>`).join("")}</div><b>${p.nome}</b><small>${p.desc}</small></button>`).join("")}</div>
@@ -1151,5 +1152,5 @@ function render(){
  sincronizar();desenharAvatar()}
 tema();lerRetornoGoogle().then(async()=>{if(SESS&&await tokenValido()){EMAIL=SESS.user?.email||"";carregarLocal();guardarLocal();render();baixarNuvem()}else{SESS=null;render();telaLogin()}});
 </script>
-</body>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});let _dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();_dp=e;if(location.search.includes("instalar"))setTimeout(()=>{_dp&&_dp.prompt()},600)});</script></body>
 </html>

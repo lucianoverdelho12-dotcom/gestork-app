@@ -23,6 +23,7 @@
 <meta name="twitter:image" content="https://gestork.netlify.app/site/img/og.jpg">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icone-192.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -227,11 +228,14 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;ali
 
 <footer><div class="w"><a class="brand" href="#" style="color:#fff"><img src="/icone-192.png" alt="" width="36" height="36">gestork</a><span>Sistema de gestão para oficinas · © 2026 Gestork</span><a href="/" style="color:#fff;font-weight:800">Entrar no sistema →</a></div></footer>
 
+<dialog id="ajudaInst" style="border:0;border-radius:22px;padding:28px;max-width:440px;font-family:Nunito,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.4)"><h3 style="margin:0 0 10px;font-size:21px">Instalar no computador</h3><p style="color:#78716c;margin:0 0 14px">Use o <b>Chrome</b> ou o <b>Edge</b>:</p><ol style="margin:0 0 16px;padding-left:20px;line-height:1.7"><li>Clique em <b>Abrir o sistema</b> abaixo.</li><li><b>Edge:</b> menu <b>⋯</b> → <b>Aplicativos</b> → <b>Instalar o Gestork</b>.<br><b>Chrome:</b> clique no ícone de instalar no fim da barra de endereço (ou menu <b>⋮</b> → <b>Transmitir, salvar e compartilhar</b> → <b>Instalar</b>).</li><li>Pronto: o Gestork abre em janela própria e ganha atalho na área de trabalho.</li></ol><div style="display:flex;gap:10px;justify-content:flex-end"><button onclick="ajudaInst.close()" class="btn btn-l" type="button">Fechar</button><a class="btn btn-o" href="/?instalar=1">Abrir o sistema</a></div></dialog>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
-document.getElementById('instalar').onclick=async()=>{if(dp){dp.prompt();dp=null}else{location.href='/?instalar=1'}};
+addEventListener('appinstalled',()=>{instTxt.textContent='Instalado! Procure o Gestork na área de trabalho ou no menu Iniciar.'});
+document.getElementById('instalar').onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==='accepted')instTxt.textContent='Instalando…'}else{document.getElementById('ajudaInst').showModal()}};
 </script>
 </body>
 </html>
