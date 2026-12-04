@@ -434,6 +434,16 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
  .fin-duo .num{font-size:26px}
  .lista-orc .orc-l{padding:14px 18px}
 }
+
+/* PC: nada de rolar a tela inteira para o lado; só o conteúdo rola */
+html,body{max-width:100%;overflow-x:hidden}
+@media (min-width:900px){html,body{height:100%;overflow:hidden}.phone{overflow:hidden}main{overflow-x:hidden}}
+/* app instalado no PC com barra de título integrada: não deixar os botões – □ × cobrirem o perfil */
+@media (display-mode:window-controls-overlay){
+ .topo{padding-right:calc(100vw - env(titlebar-area-x,0px) - env(titlebar-area-width,100vw) + 16px)!important;-webkit-app-region:drag;app-region:drag}
+ .menu{-webkit-app-region:drag;app-region:drag}
+ .topo button,.topo .eu,.menu button,.nv-itens button,.topo a{-webkit-app-region:no-drag;app-region:no-drag}
+}
 </style>
 </head>
 <body>
