@@ -390,6 +390,50 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 .nv-itens button{color:#d6d3d1!important;font-size:11px!important}
 .nv-itens button div svg{width:22px!important;height:22px!important;stroke-width:2.2}
 .os-lixo{opacity:.75;font-size:18px}
+
+/* ===== redesign: OS, orçamentos e finanças ===== */
+.placa{display:inline-flex;flex-direction:column;border:1.5px solid #1c1917;border-radius:5px;overflow:hidden;background:#fff;flex:none;line-height:1}
+.placa span{background:#1e40af;color:#fff;font:900 6.5px Nunito,sans-serif;letter-spacing:.12em;text-align:center;padding:1.5px 0}
+.placa b{font:700 14px "IBM Plex Mono",monospace;letter-spacing:.05em;padding:3px 7px 4px;color:#111}
+.pl-vazia{font:700 11px "IBM Plex Mono",monospace;color:var(--murmurio-tinta);border:1.5px dashed var(--linha);border-radius:5px;padding:6px 7px;flex:none}
+.os-grade{display:grid;grid-template-columns:1fr;gap:10px}
+.os-grade>*{min-width:0}.os2{min-width:0;overflow:hidden;position:relative;padding:14px 14px 10px 16px!important;display:flex;flex-direction:column;gap:9px}
+.os2:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--stc,#15803d)}
+.st-and{--stc:#c2410c;--stb:#ffedd5}.st-esp{--stc:#3730a3;--stb:#e0e7ff}.st-ok{--stc:#15803d;--stb:#dcfce7}
+.os2-top{display:flex;align-items:center;gap:10px}
+.os2-nome{flex:1;min-width:0}.os2-nome .os-tit{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os2-num{font:600 12.5px "IBM Plex Mono",monospace;color:var(--murmurio-tinta)}
+.st-chip{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--stb);color:var(--stc);white-space:nowrap;flex:none}
+.os2-res{font-size:13.5px;line-height:1.4;color:var(--tinta);opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.os2-pe{display:flex;align-items:center;gap:8px}
+.os2-mecs{display:flex;padding-left:6px;flex:1}.os2-mecs span{width:24px;height:24px;border-radius:50%;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--superficie);margin-left:-6px}
+.os2-data{font-size:12.5px;color:var(--murmurio-tinta);font-weight:600}
+.tit-linha{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn-chip{border:1px solid var(--linha);background:var(--superficie);color:var(--tinta);border-radius:11px;padding:8px 12px;font:700 13px Nunito,sans-serif;cursor:pointer}
+.resumo3{display:grid;grid-template-columns:repeat(3,1fr);background:var(--superficie);border:1px solid var(--linha);border-radius:16px}
+.resumo3>div{padding:12px 10px 12px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}.resumo3>div+div{border-left:1px solid var(--linha)}
+.resumo3 span{font-size:12.5px;font-weight:700;color:var(--murmurio-tinta)}.resumo3 b{font:700 14.5px "IBM Plex Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.resumo3 small{font-size:12px;color:var(--murmurio-tinta)}
+.btn.contorno{background:var(--superficie);border:1px solid var(--linha)}
+#listaServ.lista-orc{display:block!important}.lista-orc{background:var(--superficie);border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.orc-l{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}.orc-l+.orc-l{border-top:1px solid var(--linha)}.orc-l:hover{background:var(--murmurio)}
+.orc-l-esq{flex:1;min-width:0}.orc-l-top{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--murmurio-tinta)}
+.st-dot{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:12.5px}.st-dot i{width:7px;height:7px;border-radius:50%}
+.orc-l-cli{font-weight:800;font-size:15.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.orc-l-sub{font-size:13px;color:var(--murmurio-tinta);font-weight:600}
+.orc-l-val{font-weight:700;font-size:15.5px;white-space:nowrap}.orc-l-seta{color:var(--murmurio-tinta);font-size:20px}
+.fin-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fin-k .tile{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:900;margin-bottom:6px}
+.ok-bg{background:#dcfce7;color:#15803d}.ruim-bg{background:#fee2e2;color:#dc2626}
+.fin-k .num{font-size:21px}
+.fin-grade{display:grid;grid-template-columns:1fr;gap:12px}
+.fin-rosca{display:flex;align-items:center;gap:14px}
+.rosca-box{position:relative;flex:none}.rosca-meio{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rosca-meio small{font-size:11px;font-weight:800;color:var(--murmurio-tinta)}.rosca-meio b{font:700 12.5px "IBM Plex Mono",monospace}
+.rosca-leg{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}.rosca-leg div{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700}.rosca-leg i{width:10px;height:10px;border-radius:3px;flex:none}.rosca-leg span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rosca-leg b{font-size:13px;white-space:nowrap}
+@media (min-width:900px){
+ .os-grade{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+ .fin-grade{grid-template-columns:1.2fr 1fr}
+ .fin-duo .num{font-size:26px}
+ .lista-orc .orc-l{padding:14px 18px}
+}
 </style>
 </head>
 <body>
@@ -478,23 +522,24 @@ os:()=>{
  if(est.osEd)return editorOS();
  return `<h2>Ordens de serviço</h2>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" onclick="novaOS()">+ Nova OS</button><button class="btn sec" onclick="vozOS()">🎙 Falar a OS</button></div>
- <input id="buscaOS" placeholder="🔍 Buscar em todas as OS (título, placa ou número)…" value="${esc(est.qOS||"")}" oninput="est.qOS=this.value;listaOS()">
+ <div class="chips">${[["","Todas · "+OS.length],...ST_OS.map(([n])=>[n,n+" · "+OS.filter(o=>stOS(o)==n).length])].map(([k,t])=>`<button class="${(est.fOS||"")==k?"on":""}" onclick="est.fOS='${k}';listaOS();render()">${t}</button>`).join("")}</div>
+ <input id="buscaOS" placeholder="🔍 Placa, cliente ou nº da OS…" value="${esc(est.qOS||"")}" oninput="est.qOS=this.value;listaOS()">
  <h3 id="tituloLista">${est.qOS?"Resultados":"Recentes"} <small id="contaLista"></small></h3>
- <div id="listaServ" style="display:flex;flex-direction:column;gap:8px">${htmlListaOS()}</div>`},
+ <div id="listaServ" class="os-grade">${htmlListaOS()}</div>`},
 orc:()=>{
  if(est.orcEd)return editorORC();
  const f=est.fORC||"Todos",lst=ORC.filter(o=>f=="Todos"||o.st==f);
  const fechado=ORC.filter(o=>o.st=="Aprovado"||o.st=="Concluído").reduce((a,o)=>a+totORC(o).total,0);
- return `<div><h2>Orçamentos</h2><div class="sub">Propostas em PDF com a sua marca, prontas para mandar ao cliente.</div></div>
- <div class="acoes"><button class="btn" onclick="novoORC()">+ Novo orçamento</button><button class="btn sec" onclick="vozORC()">🎙 Falar o orçamento</button><button class="btn sec" onclick="formMarca()">🎨 Minha marca</button></div>
- <div class="grade">
-  <div class="card"><div class="rot">Orçamentos</div><div class="num">${ORC.length}</div></div>
-  <div class="card"><div class="rot">Aguardando resposta</div><div class="num">${ORC.filter(o=>o.st=="Enviado").length}</div></div>
- </div>
- <div class="card"><div class="rot">Fechado (aprovados e concluídos)</div><div class="num ok">${R(fechado)}</div></div>
- <input placeholder="🔍 Cliente, placa, veículo ou número" oninput="filtrar(this.value)">
+ const mes=new Date().toISOString().slice(0,7),doMes=ORC.filter(o=>(o.data||"").slice(0,7)==mes||!o.data),soma=a=>a.reduce((x,o)=>x+totORC(o).total,0);
+ const ab=doMes.filter(o=>o.st=="Rascunho"||o.st=="Enviado"),ap=doMes.filter(o=>o.st=="Aprovado"||o.st=="Concluído"),rc=doMes.filter(o=>o.st=="Recusado");
+ const pct=ap.length+rc.length?Math.round(ap.length/(ap.length+rc.length)*100):0;
+ const k=v=>v>=1e3?"R$ "+(v/1e3).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mil":R(v);
+ return `<div class="tit-linha"><h2>Orçamentos</h2><button class="btn-chip" onclick="formMarca()">🎨 Minha marca</button></div>
+ <div class="resumo3"><div><span>Em aberto</span><b>${k(soma(ab))}</b><small>${ab.length} orçamento(s)</small></div><div><span>Aprovados</span><b>${k(soma(ap))}</b><small>${pct}% fechados</small></div><div><span>Recusados</span><b>${k(soma(rc))}</b><small>${rc.length} orçamento(s)</small></div></div>
+ <div class="acoes"><button class="btn" onclick="novoORC()">+ Novo</button><button class="btn sec contorno" onclick="vozORC()">🎙 Falar</button></div>
  <div class="chips">${["Todos",...ST_ORC].map(s=>`<button class="${f==s?"on":""}" onclick="est.fORC='${s}';render()">${s}</button>`).join("")}</div>
- <div id="listaServ" style="display:flex;flex-direction:column;gap:10px">${lst.map(cardORC).join("")||'<div class="sub">Nenhum orçamento aqui</div>'}</div>`},
+ <input placeholder="🔍 Cliente, placa, veículo ou número" oninput="filtrar(this.value)">
+ <div id="listaServ" class="lista-orc">${lst.map(linhaORC).join("")||'<div class="sub" style="padding:16px">Nenhum orçamento aqui</div>'}</div>`},
 estoque:()=>telaEstoque(),
 _estoqueAntigo:()=>`<h2>Estoque</h2>
  <button class="btn" onclick="formEST()">+ Cadastrar produto</button>
@@ -510,17 +555,22 @@ financas:()=>telaFin()
 };
 
 function saldo(w){return LANC.filter(l=>(l.w||"emp")==(w||"emp")).reduce((a,l)=>a+(l.t=="e"?l.v:-l.v),0)}
-function resumoFin(){const W=est.cart||"emp",L=LANC.filter(l=>(l.w||"emp")==W);
+function rosca(parts,tot){const r=54,C=2*Math.PI*r;let off=0;return `<svg width="140" height="140" viewBox="0 0 140 140">${tot?parts.map(([v,c])=>{const L=C*v/tot,s=`<circle r="${r}" cx="70" cy="70" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${Math.max(0,L-2)} ${C-L+2}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=L;return s}).join(""):`<circle r="${r}" cx="70" cy="70" fill="none" stroke="var(--linha)" stroke-width="16"/>`}</svg>`}
+const COR_CAT=["#ea6a12","#1c1917","#f59e0b","#a8a29e","#0e7490","#7c3aed"];
+function resumoFin(){const W=est.cart||"emp",mes=new Date();const L=LANC.filter(l=>(l.w||"emp")==W&&(d=>!d||d.getMonth()==mes.getMonth()&&d.getFullYear()==mes.getFullYear())(dataLanc(l)));
  const ent=L.filter(l=>l.t=="e").reduce((a,l)=>a+l.v,0),sai=L.filter(l=>l.t=="s").reduce((a,l)=>a+l.v,0);
- const porCat={};L.filter(l=>l.t=="s").forEach(l=>porCat[l.c]=(porCat[l.c]||0)+l.v);
- const cats=Object.entries(porCat).sort((a,b)=>b[1]-a[1]);
+ const porCat={};L.filter(l=>l.t=="s").forEach(l=>porCat[l.c||"Outros"]=(porCat[l.c||"Outros"]||0)+l.v);
+ let cats=Object.entries(porCat).sort((a,b)=>b[1]-a[1]);if(cats.length>5){const o=cats.slice(4).reduce((a,c)=>a+c[1],0);cats=[...cats.slice(0,4),["Outros",o]]}
+ const lims=Object.entries(LIMITES).filter(([c,v])=>v>0).map(([c,v])=>[c,v,porCat[c]||0]);
  return `
- <div class="card"><div class="rot">Saldo de ${new Date().toLocaleDateString('pt-BR',{month:'long'})} · ${W=="pes"?"pessoal":"empresa"}</div><div class="num ${saldo(W)>=0?"ok":"ruim"}">${R(saldo(W))}</div>
-  <div class="grade" style="margin-top:8px"><div><div class="rot">Entrou</div><div class="mono ok" style="font-weight:600">${R(ent)}</div></div><div><div class="rot">Saiu</div><div class="mono ruim" style="font-weight:600">${R(sai)}</div></div></div></div>
- <div class="card">${W=="emp"?`<button class="btn sec" onclick="proLabore()">💸 Tirar pró-labore (empresa → pessoal)</button>`:""}
- <div class="card"><div class="rot" style="margin-bottom:8px">Para onde foi o dinheiro</div>
-  ${cats.length?"":`<div class="sub">Nenhuma saída ainda</div>`}${cats.map(([c,v])=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${c}</span><span class="mono">${R(v)}</span></div><div class="cat-barra"><i style="width:${Math.round(v/sai*100)}%"></i></div></div>`).join("")}
- </div>
+ <div class="fin-duo"><div class="card fin-k"><span class="tile ok-bg">↓</span><div class="rot">Entrou</div><div class="num ok">${R(ent)}</div></div><div class="card fin-k"><span class="tile ruim-bg">↑</span><div class="rot">Saiu</div><div class="num ruim">${R(sai)}</div></div></div>
+ <div class="fin-grade">
+ <div class="card fin-rosca"><div class="rosca-box">${rosca(cats.map(([c,v],i)=>[v,COR_CAT[i]]),sai)}<div class="rosca-meio"><small>GASTOS</small><b>${sai>=1e4?"R$ "+(sai/1e3).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mil":R(sai)}</b></div></div>
+  <div class="rosca-leg">${cats.length?cats.map(([c,v],i)=>`<div><i style="background:${COR_CAT[i]}"></i><span>${esc(c)}</span><b class="mono">${R(v)}</b></div>`).join(""):`<div class="sub">Nenhuma saída este mês</div>`}</div></div>
+ <div class="card"><div class="rot" style="display:flex;justify-content:space-between;align-items:center">LIMITES DO MÊS <button class="voltar" style="font-size:12.5px" onclick="est.abaFin='limites';render()">definir ›</button></div>
+  ${lims.length?lims.map(([c,lim,g])=>{const p=Math.round(g/lim*100);return `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800"><span>${esc(c)}</span><span class="mono ${p>=100?"ruim":""}">${R(g)} de ${R(lim)}</span></div><div class="cat-barra" style="height:8px"><i style="width:${Math.min(100,p)}%;background:${p>=100?"var(--critico)":"var(--acao)"}"></i></div></div>`}).join(""):`<div class="sub" style="margin-top:6px">Defina limites por categoria para acompanhar aqui.</div>`}
+ </div></div>
+ ${W=="emp"?`<button class="btn sec" onclick="proLabore()">💸 Tirar pró-labore (empresa → pessoal)</button>`:""}
  <h3>Lançamentos</h3>
  ${L.length?"":`<div class="sub">Nada lançado ainda. Toque no microfone e fale.</div>`}${L.map(l=>`<div class="item"><div class="ic">${l.t=="e"?"↓":"↑"}</div><div><div class="it-nome">${esc(l.d)}</div><div class="it-meta">${l.c} · ${l.data}</div></div><div class="dir mono ${l.t=="e"?"ok":"ruim"}" style="font-weight:600">${l.t=="e"?"+":"−"} ${R(l.v)}</div><button class="os-lixo" title="Apagar lançamento" aria-label="Apagar lançamento" onclick="lixoLanc(${LANC.indexOf(l)})">🗑</button></div>`).join("")}`}
 /* ---------- FINANÇAS: contas, metas, limites ---------- */
@@ -778,19 +828,25 @@ function auto(agora,obj){
  if(agora)vai();else timerSalvar=setTimeout(vai,700)}
 document.addEventListener("input",e=>{if(e.target.closest("#tela")&&(est.osEd||est.orcEd)&&e.target.id!=="osTexto")auto()});
 document.addEventListener("change",e=>{if(e.target.closest("#tela")&&(est.osEd||est.orcEd))auto()});
-const ST_OS={and:["Em andamento","and"],esp:["Aguardando peça",""],fim:["Concluída","fim"]};
 function lixoOS(id){const o=OS.find(x=>x.id==id);if(!o)return;confirmar("Excluir OS?",`A ${o.num||"OS"} (${o.titulo||"sem título"}) será apagada e não dá para desfazer.`,"Excluir",()=>{const i=OS.findIndex(x=>x.id==id);if(i>=0)OS.splice(i,1);salvar();if(document.getElementById("listaServ"))listaOS();else render();toast("OS excluída")})}
 function tamanhoFonte(v){try{localStorage.setItem("gestork_fonte",v)}catch(e){}aplicarFonte()}
 function aplicarFonte(){let v=1;try{v=+localStorage.getItem("gestork_fonte")||0}catch(e){}if(!v)v=innerWidth>=900?1.12:1;document.documentElement.style.zoom=v}
 aplicarFonte();
 function lixoLanc(i){const l=LANC[i];if(!l)return;confirmar("Apagar lançamento?",`${l.d} · ${l.t=="e"?"+":"−"} ${R(l.v)} (${l.data}). Não dá para desfazer.`,"Apagar",()=>{LANC.splice(i,1);salvar();render();toast("Lançamento apagado")})}
-function itemOS(o){return `<div class="os-card" style="--i:0" data-busca="${esc((o.titulo+o.placa+o.num+o.cli).toLowerCase())}" onclick="abrirOS(${o.id})">
- <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="os-tit">${esc(o.titulo)}</div><button class="os-lixo" title="Excluir OS" aria-label="Excluir OS" onclick="event.stopPropagation();lixoOS(${o.id})">🗑</button></div>
- <div class="os-linha">🚐 <b>Placa:</b> ${esc(o.placa||"—")}</div>
- <div class="os-linha"># <b>Número:</b> ${esc(o.num||"—")}</div>
- <div class="os-data">📅 ${esc(o.data)}</div></div>`}
+const ST_OS=[["Na oficina","and"],["Esperando peça","esp"],["Pronta","ok"]];
+function placaBR(p){p=(p||"").toUpperCase();if(!p||p.length<6)return `<span class="pl-vazia">${esc(p||"SEM PLACA")}</span>`;return `<span class="placa"><span>BRASIL</span><b>${esc(p)}</b></span>`}
+function linhasOS(o){return String(o.html||"").replace(/<\/(p|li|h\d|div)>|<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").split("\n").map(x=>x.trim()).filter(Boolean)}
+function resumoOS(o){return linhasOS(o).filter(l=>!/^(DATA|MEC[ÂA]NICO)\b/i.test(l)).join(" · ").slice(0,170)}
+function mecsOS(o){const m=linhasOS(o).filter(l=>/^MEC[ÂA]NICO/i.test(l)).map(l=>l.replace(/^MEC[ÂA]NICO\s*:?\s*/i,"")).join(",");return [...new Set(m.split(/,|\s+E\s+|\//i).map(x=>x.trim().split(" ")[0]).filter(x=>x&&x.length>1))].slice(-3)}
+const COR_MEC=["#ea6a12","#1c1917","#0e7490","#7c3aed","#15803d","#b45309"];
+function stOS(o){return {and:"Na oficina",esp:"Esperando peça",fim:"Pronta"}[o.st]||o.st||"Pronta"}
+function itemOS(o){const st=stOS(o),cls=(ST_OS.find(x=>x[0]==st)||ST_OS[2])[1],r=resumoOS(o),ms=mecsOS(o);
+ return `<div class="os-card os2 st-${cls}" data-busca="${esc((o.titulo+o.placa+o.num+o.cli).toLowerCase())}" onclick="abrirOS(${o.id})">
+ <div class="os2-top">${placaBR(o.placa)}<div class="os2-nome"><div class="os-tit">${esc(o.titulo||"Sem título")}</div><div class="os2-num">${esc(o.num||"—")}${o.cli?" · "+esc(o.cli):""}</div></div><span class="st-chip">${esc(st)}</span></div>
+ ${r?`<div class="os2-res">${esc(r)}</div>`:""}
+ <div class="os2-pe"><div class="os2-mecs">${ms.map((m,k)=>`<span title="${esc(m)}" style="background:${COR_MEC[[...m].reduce((a,c)=>a+c.charCodeAt(0),0)%COR_MEC.length]}">${esc(m[0].toUpperCase())}</span>`).join("")}</div><span class="os2-data">${esc((o.data||"").replace(/:\d\d$/,m=>m))}</span><button class="os-lixo" title="Excluir OS" aria-label="Excluir OS" onclick="event.stopPropagation();lixoOS(${o.id})">🗑</button></div></div>`}
 function filtrar(q){q=q.toLowerCase();document.querySelectorAll("#listaServ [data-busca]").forEach(i=>i.style.display=i.dataset.busca.includes(q)?"":"none")}
-function novaOS(){est.tela="os";est.osEd={id:0,titulo:"",placa:"",num:"OS "+numOS,cli:"",tel:"",data:new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}).replace(",",""),html:""};render();setTimeout(()=>document.getElementById("osTit")?.focus(),50)}
+function novaOS(){est.tela="os";est.osEd={id:0,st:"Na oficina",titulo:"",placa:"",num:"OS "+numOS,cli:"",tel:"",data:new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}).replace(",",""),html:""};render();setTimeout(()=>document.getElementById("osTit")?.focus(),50)}
 function abrirOS(id){est.tela="os";est.osEd=OS.find(o=>o.id==id);render()}
 function editorOS(){const o=est.osEd;return `
  <div class="ed-topo">
@@ -809,6 +865,7 @@ function editorOS(){const o=est.osEd;return `
   <div class="campo"><label>CLIENTE</label><input value="${esc(o.cli)}" placeholder="Opcional" oninput="est.osEd.cli=this.value"></div>
   <div class="campo"><label>TELEFONE</label><input value="${esc(o.tel)}" inputmode="tel" placeholder="(19) 9…" oninput="est.osEd.tel=this.value"></div>
  </div>
+ <div class="campo"><label>SITUAÇÃO</label><div class="chips">${ST_OS.map(([n])=>`<button class="${stOS(o)==n?"on":""}" onclick="est.osEd.st='${n}';guardarTexto();auto(true);render()">${n}</button>`).join("")}</div></div>
  <div class="editor">
   <div class="barra">
    <button onclick="cmd('undo')" title="Desfazer">↶</button><button onclick="cmd('redo')" title="Refazer">↷</button><i></i>
@@ -834,7 +891,7 @@ function marcarCheck(e){const li=e.target.closest("ul.check>li");if(!li)return;c
 const dd=()=>new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"});
 function inserirFim(html){const t=document.getElementById("osTexto");t.insertAdjacentHTML("beforeend",html);t.focus();const r=document.createRange();r.selectNodeContents(t.lastElementChild||t);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);guardarTexto()}
 function recentes(){return [...OS].sort((a,b)=>(b.upd||0)-(a.upd||0)||(a.upd||b.upd?0:a.id-b.id))}
-function htmlListaOS(){const q=(est.qOS||"").toLowerCase().trim();const l=q?recentes().filter(o=>(o.titulo+o.placa+o.num+o.cli+textoDe(o.html)).toLowerCase().includes(q)):recentes().slice(0,10);
+function htmlListaOS(){const q=(est.qOS||"").toLowerCase().trim(),fs=est.fOS||"";const base=recentes().filter(o=>!fs||stOS(o)==fs);const l=q?base.filter(o=>(o.titulo+o.placa+o.num+o.cli+textoDe(o.html)).toLowerCase().includes(q)):base.slice(0,fs?60:10);
  setTimeout(()=>{const c=document.getElementById("contaLista");if(c)c.textContent=q?l.length+" encontrada(s)":"últimas "+l.length+" de "+OS.length},0);
  return l.map(itemOS).join("")||'<div class="sub">Nenhuma OS encontrada</div>'}
 function listaOS(){document.getElementById("listaServ").innerHTML=htmlListaOS();document.getElementById("tituloLista").firstChild.textContent=est.qOS?"Resultados ":"Recentes "}
@@ -906,6 +963,8 @@ const COR_ORC={Rascunho:"",Enviado:"and",Aprovado:"fim",Recusado:"urg",Concluíd
 function totORC(o){const sub=o.itens.reduce((a,i)=>a+(+i.q||0)*(+i.v||0),0),d=o.descTipo=="perc"?sub*(+o.desc||0)/100:(+o.desc||0);return {sub,d,total:Math.max(0,sub-d)}}
 const dataBR=s=>s?s.split("-").reverse().join("/"):"";
 function validoAte(o){const d=new Date(o.data+"T12:00");d.setDate(d.getDate()+(+o.val||0));return d.toLocaleDateString("pt-BR")}
+const COR_ST={Rascunho:"#a8a29e",Enviado:"#2563eb",Aprovado:"#15803d",Recusado:"#a8a29e",Concluído:"#15803d"};
+function linhaORC(o){const d=(o.data||"").split("-");return `<div class="orc-l" data-busca="${esc((o.cli+o.placa+o.vei+o.n).toLowerCase())}" onclick="abrirORC('${o.n}')"><div class="orc-l-esq"><div class="orc-l-top"><span class="mono">#${esc(o.n)}</span><span class="st-dot" style="color:${COR_ST[o.st]||"#a8a29e"}"><i style="background:${COR_ST[o.st]||"#a8a29e"}"></i>${esc(o.st)}</span></div><div class="orc-l-cli">${esc(o.cli||"Sem cliente")}</div><div class="orc-l-sub">${esc(o.vei||"")}${o.placa?` · <span class="mono">${esc(o.placa)}</span>`:""}${d.length==3?" · "+d[2]+"/"+d[1]:""}</div></div><div class="orc-l-val mono">${R(totORC(o).total)}</div><span class="orc-l-seta">›</span></div>`}
 function itemORC(o){return `<div class="item" onclick="abrirORC('${o.n}')"><div class="ic">📋</div><div style="min-width:0"><div class="it-nome">${esc(o.cli)}</div><div class="it-meta">Nº ${o.n} · ${esc(o.vei)}</div></div><div class="dir"><span class="tag ${COR_ORC[o.st]}">${o.st}</span><div class="mono" style="font-size:12px;font-weight:600;margin-top:5px">${R(totORC(o).total)}</div></div></div>`}
 function cardORC(o){return `<div class="orc-card" data-busca="${esc((o.cli+o.placa+o.vei+o.n).toLowerCase())}">
  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px" onclick="abrirORC('${o.n}')">
