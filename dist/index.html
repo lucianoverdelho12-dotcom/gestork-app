@@ -137,7 +137,7 @@ label{font-size:11.5px;font-weight:600;color:var(--murmurio-tinta);display:block
 .ic-btn.cheio{background:var(--acao);color:var(--acao-tinta)}
 .campo label{font-size:10.5px;letter-spacing:.06em}
 .campo input{border-radius:13px}
-.editor{background:var(--superficie);border:1px solid var(--linha);border-radius:15px;overflow:hidden}
+.editor{background:var(--superficie);border:1px solid var(--linha);border-radius:15px;overflow:clip}
 .barra{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:6px 8px;border-bottom:1px solid var(--linha)}
 .barra button{border:0;background:none;color:var(--murmurio-tinta);min-width:30px;height:30px;border-radius:8px;cursor:pointer;font:600 13px "IBM Plex Sans"}
 .barra button:hover,.barra button.on{background:var(--murmurio);color:var(--tinta)}
@@ -379,6 +379,17 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 .dica-lado b{color:var(--acao);font-size:14px}
 @keyframes empurra{50%{transform:translateX(4px)}}
 @media (min-width:900px){.carrossel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}.carrossel>*{flex:none}.pontos{display:none}}
+
+/* legibilidade: letras e ícones maiores e mais fortes */
+.sub{font-size:13.5px}.rot{font-size:12.5px;font-weight:600}h3{font-size:13px;font-weight:700}
+.it-meta{font-size:12px}.it-nome{font-size:15px}label{font-size:12.5px}
+.os-tit{font-size:16.5px}.os-linha{font-size:14px}.os-data{font-size:13px}
+.ed-eyebrow{font-size:11px}.barra button{color:var(--tinta);font-size:17px;min-width:38px;min-height:38px}
+.abas button{font-size:13.5px;font-weight:700}.cart button{font-size:14px;font-weight:700}
+.btn{font-size:15px;font-weight:700}.dica-lado{font-size:12.5px}
+.nv-itens button{color:#d6d3d1!important;font-size:11px!important}
+.nv-itens button div svg{width:22px!important;height:22px!important;stroke-width:2.2}
+.os-lixo{opacity:.75;font-size:18px}
 </style>
 </head>
 <body>
@@ -400,8 +411,8 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 <script>
 const PALETAS={
  gestork:{nome:"Gestork",desc:"Creme e laranja",bol:["#ea6a12","#1c1917","#fffaf5"],
-  claro:{fundo:"#fffaf5",superficie:"#ffffff",linha:"#f1e7dc",tinta:"#1c1917",murmurio:"#f5efe8","murmurio-tinta":"#78716c",marca:"linear-gradient(135deg,#ff9a4d,#ea6a12)",acao:"#ea6a12","acao-tinta":"#fff",critico:"#dc2626","critico-tinta":"#fff","critico-borda":"#fecaca",sucesso:"#15803d",heroi:"#1c1917",nav:"#1c1917",acao2:"#ffedd5"},
-  escuro:{fundo:"#0b1020",superficie:"#141a2e",linha:"#232b45",tinta:"#eef2ff",murmurio:"#1b2238","murmurio-tinta":"#9aa6c6",marca:"linear-gradient(135deg,#ff9a4d,#ea6a12)",acao:"#ff8a3d","acao-tinta":"#1a0d02",critico:"#fb7185","critico-tinta":"#2a0710","critico-borda":"#7f2740",sucesso:"#4ade80",heroi:"#ea6a12",nav:"#1b2238",acao2:"#2b1e16"}},
+  claro:{fundo:"#fffaf5",superficie:"#ffffff",linha:"#f1e7dc",tinta:"#1c1917",murmurio:"#f5efe8","murmurio-tinta":"#5f5853",marca:"linear-gradient(135deg,#ff9a4d,#ea6a12)",acao:"#ea6a12","acao-tinta":"#fff",critico:"#dc2626","critico-tinta":"#fff","critico-borda":"#fecaca",sucesso:"#15803d",heroi:"#1c1917",nav:"#1c1917",acao2:"#ffedd5"},
+  escuro:{fundo:"#100e0c",superficie:"#1c1917",linha:"#2f2a26",tinta:"#faf7f4",murmurio:"#27231f","murmurio-tinta":"#cdc5bd",marca:"linear-gradient(135deg,#ff9a4d,#ea6a12)",acao:"#ff8a3d","acao-tinta":"#1a0d02",critico:"#fb7185","critico-tinta":"#2a0710","critico-borda":"#7f2740",sucesso:"#4ade80",heroi:"#ea6a12",nav:"#27231f",acao2:"#2b1e16"}},
  nuvem:{nome:"Nuvem",desc:"Ciano e violeta",bol:["#0b95c4","#208ce0","#9e33b9"],
   claro:{fundo:"#f7fafc",superficie:"#fff",linha:"#dde7ee",tinta:"#16222e",murmurio:"#e3ecf2","murmurio-tinta":"#647587",marca:"linear-gradient(135deg,#32e3ea,#208ce0 55%,#9e33b9)",acao:"#0b95c4","acao-tinta":"#fff",critico:"#e11d48","critico-tinta":"#fff","critico-borda":"#f6b8c6",sucesso:"#16a34a"},
   escuro:{fundo:"#101822",superficie:"#18222e",linha:"#26333f",tinta:"#eaf2f8",murmurio:"#2b3947","murmurio-tinta":"#8ea0b2",marca:"linear-gradient(135deg,#32e3ea,#208ce0 55%,#9e33b9)",acao:"#38bdf8","acao-tinta":"#08131c",critico:"#fb7185","critico-tinta":"#2a0710","critico-borda":"#7f2740",sucesso:"#4ade80"}},
@@ -858,7 +869,11 @@ function arquivoEscolhido(inp){const f=inp.files[0];inp.value="";if(!f)return;
  if(/\.docx$/i.test(f.name)){lerDocx(f);return}
  toast("Formato não suportado — use imagem, .docx ou .txt")}
 function encolher(f){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1200,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82))};im.src=r.result};r.readAsDataURL(f)})}
-function lerDocx(f){const ir=()=>f.arrayBuffer().then(b=>mammoth.convertToHtml({arrayBuffer:b})).then(r=>{inserirNoCursor(r.value);toast("Word importado")}).catch(()=>toast("Não consegui ler esse Word"));
+function dadosDoNome(nome){const b=nome.replace(/\.(docx?|txt)$/i,"").replace(/[_]+/g," ").trim(),r={};const up=b.toUpperCase();
+ const pl=up.replace(/[\s-]/g," ").match(/\b([A-Z]{3})\s?-?(\d[A-Z0-9]\d{2})\b/);if(pl)r.placa=pl[1]+pl[2];
+ const n=up.match(/\bOS\s*[-:.º°Nº]*\s*(\d+)\b/)||up.match(/^\s*(\d{1,6})\b/);if(n)r.num="OS "+n[1];
+ let t=up;if(pl)t=t.replace(new RegExp(pl[1]+"[\\s-]?"+pl[2]),"");if(n)t=t.replace(n[0],"");t=t.replace(/\bPLACA\b/g,"").replace(/[\s\-–—,.;]+/g," ").trim();if(t)r.titulo=t;return r}
+function lerDocx(f){const ir=()=>f.arrayBuffer().then(b=>mammoth.convertToHtml({arrayBuffer:b})).then(r=>{const o=est.osEd,d=dadosDoNome(f.name);if(o){if(!o.titulo&&d.titulo)o.titulo=d.titulo;if(!o.placa&&d.placa)o.placa=d.placa;if((!o.num||!o.id||!OS.includes(o))&&d.num)o.num=d.num;guardarTexto&&guardarTexto()}let h=r.value.replace(/<table>[\s\S]*?(T[ÍI]TULO|PLACA)[\s\S]*?<\/table>/i,"");inserirNoCursor(h);if(o){const y=document.getElementById("tela").scrollTop;render();document.getElementById("tela").scrollTop=y}toast(d.titulo||d.placa?"Word importado · nome, placa e nº preenchidos":"Word importado")}).catch(()=>toast("Não consegui ler esse Word"));
  if(window.mammoth)return ir();const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js";sc.onload=ir;sc.onerror=()=>toast("Importar Word precisa de internet");document.head.appendChild(sc)}
 function soltarArquivo(e){e.preventDefault();const f=e.dataTransfer.files[0];if(f){const dt={files:[f],value:""};arquivoEscolhido(dt)}}
 /* baixar OS em Word */
